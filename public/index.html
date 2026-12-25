@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8fd">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PLC期末考试练习系统</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#142745;--text:#40526d;--muted:#657791;--blue:#2466ed;--edge:#e1e8f2;--soft:#f5f8fd;--green:#098458;--red:#d13746;--radius:17px}
+body{margin:0;background:#f5f8fc;color:var(--ink);font:15px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body:has(dialog[open]){overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:none;display:inline-flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #89b4ff;outline-offset:3px}
+button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ico{flex:none;vertical-align:middle}
+h1,h2,h3,p{margin:0}h2{font-size:21px;letter-spacing:.02em}h3{font-size:17px}
+.wrap{max-width:1176px;width:92%;margin:auto}
+header{background:white;border-bottom:1px solid var(--edge)}
+.top,.brand,nav,.sub,.heading,.actions,.cardtitle,.cardprogress,.metric,.qmeta,.submitrow,.qfoot,.self,.legend,footer,footer>span,.pagehead,.feedback>div,.filters{display:flex;align-items:center}
+.top{height:76px;justify-content:space-between}
+.brand{font-size:21px;font-weight:750;gap:11px;letter-spacing:.015em}
+.logo,.tile,.metric>span,.letter{display:grid;place-items:center;flex:none}
+.logo{background:linear-gradient(135deg,#438bff,#1353e5);width:39px;height:39px;border-radius:11px;box-shadow:0 3px 7px #316fe329}
+nav{height:100%;gap:clamp(15px,2.7vw,40px)}
+nav button,.help{color:#495b74;font-size:15px;font-weight:500;height:100%;position:relative;white-space:nowrap}
+nav button.active,.blue,nav button:hover,.help:hover,.link:hover,.brand:hover,.close:hover{color:var(--blue)}
+nav button.active{font-weight:650}
+nav button.active:after{content:"";height:3px;border-radius:3px 3px 0 0;position:absolute;bottom:0;background:var(--blue);left:0;right:0}
+nav small{color:#c72e42;background:#fff0f1;font-size:11px;font-weight:700;border-radius:9px;min-width:18px;position:absolute;top:13px;right:-15px}
+.help{font-size:14px;gap:6px}
+main{padding-top:30px}
+.hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:248px;border-radius:22px;background:linear-gradient(105deg,#eef5ff,#e2efff 53%,#d1e6ff);border:1px solid #d7e7fc}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#78abf228 1px,transparent 1px),linear-gradient(#78abf228 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(90deg,transparent 28%,#000 90%);z-index:-2}
+.drawing{position:absolute;right:1.8%;width:46%;z-index:-1;top:50%;transform:translateY(-50%)}
+.drawing svg{display:block;width:100%}
+.intro{padding:36px 4.2%}
+h1{font-size:clamp(29px,3.1vw,40px);line-height:1.35;letter-spacing:.015em;font-weight:750;color:#12294e}
+h1 strong{color:#1d61e9;font-weight:760;letter-spacing:0}
+.sub{margin:13px 0 30px;color:#415a7f;font-size:16px;gap:8px}
+.sub b{height:15px;width:1px;background:#afc5e2;margin:0 10px}
+.sub .ico{color:#54729e}
+.actions,.filters{gap:14px;flex-wrap:wrap}
+.primary,.secondary,.danger{min-height:43px;border-radius:10px;padding:9px 21px;font-weight:600;white-space:nowrap;line-height:1.4}
+.primary{background:var(--blue);color:white;box-shadow:0 3px 7px #185ae71a}
+.primary:hover{background:#1556d7}
+.danger{background:var(--red);color:white}
+.secondary{border:1px solid #d8e2f0;background:white;color:#344b69}
+.secondary:hover:not(:disabled),.numbers button:hover{background:#eff6ff;color:var(--blue);border-color:#91b5fc}
+.large{height:48px;min-width:150px;font-size:16px;gap:12px;border-radius:11px}
+.hero .primary{box-shadow:0 5px 11px #1b60e52a}
+.hero .secondary{color:#205ed3;border-color:#c6dafa;background:#ffffffeb}
+.dashboard{display:grid;grid-template-columns:minmax(0,2.08fr) minmax(310px,1fr);gap:28px;margin-top:28px}
+.heading,.cardtitle,.qfoot,footer{justify-content:space-between}
+.heading{margin-bottom:16px;min-height:34px}
+.link,.muted,footer,small{font-size:14px}
+.muted,.guide,p,small{color:var(--muted)}
+.link{gap:4px}
+.box,dialog{border:1px solid var(--edge);border-radius:var(--radius);background:white;box-shadow:0 3px 12px #1a416306,0 1px 2px #27436d04}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{height:112px;padding:20px 22px;gap:17px;text-align:left;justify-content:start;min-width:0}
+.card:hover{border-color:#b1cefc;box-shadow:0 5px 15px #1d55ac10}
+.t0{--t:#2868ed;--p:#eaf2ff}.t1{--t:#7750db;--p:#f1edff}.t2{--t:#079779;--p:#dcf8f0}.t3{--t:#e6801d;--p:#fff2df}.t4{--t:#058dac;--p:#dff6fc}.t5{--t:#575cd9;--p:#ebedff}
+.tile{height:50px;width:50px;border-radius:14px;color:var(--t);background:var(--p)}
+.cardmain{flex:1;min-width:0}
+.cardtitle{font-size:18px;font-weight:650;line-height:1.5}
+.cardtitle .ico{color:#92a2b8}
+.cardprogress{gap:14px;font-size:13px;white-space:nowrap;color:#62758e;margin-top:10px;font-variant-numeric:tabular-nums}
+.track{height:6px;border-radius:9px;flex:1;background:#edf1f7;overflow:hidden;display:block}
+.track i{display:block;height:100%;background:var(--t,var(--blue));border-radius:inherit}
+.overview{display:flex;flex-direction:column}
+.summary{display:flex;flex-direction:column;flex:1;padding:0 8%}
+.visual{display:flex;align-items:center;justify-content:space-evenly;gap:16px;flex:1;border-bottom:1px solid #e8eef6}
+.ring{width:132px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--blue) var(--angle),#eaf0f8 0);padding:12px}
+.ring>div{height:100%;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:13px;color:var(--muted)}
+.ring strong{font-size:30px;font-weight:700;line-height:1.35;color:var(--ink)}
+.key{min-width:112px}
+.key p,.metric{display:flex;align-items:center;gap:9px;color:#495e7b;font-size:15px}
+.key p+p{margin-top:13px}
+.key i{background:var(--blue);height:9px;width:9px;border-radius:50%}
+.key p+p i{background:#c9d6e9}
+.key b,.metric b{margin-left:auto;color:var(--ink);font-size:17px;font-weight:650}
+.measures{display:grid;gap:18px;padding:25px 3% 28px}
+.metric{gap:12px}
+.metric>span{width:30px;height:30px;border-radius:9px;background:#edf4ff}
+.metric .green{background:#e5f8ef}.metric .red{background:#ffedef}
+.red{color:var(--red)}.green{color:var(--green)}
+footer.wrap{color:#71829b;font-size:13px;padding:23px 0 28px}
+footer .link{font-size:13px;gap:6px}
+footer>span{gap:6px}
+footer button:hover{color:var(--red)}
+#toast{position:fixed;left:50%;bottom:8%;transform:translateX(-50%);background:#192f4a;color:white;box-shadow:0 4px 20px #17325320;border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .15s;white-space:nowrap;max-width:96%;z-index:5}
+#toast.on{opacity:1}
+#warn{padding:8px 16px;background:#fff4db;color:#8c5308;text-align:center}
+dialog{width:min(470px,94%);max-height:86dvh;padding:24px 28px;color:inherit;box-shadow:0 20px 90px #0e273d2b}
+dialog::backdrop{background:#11244666}
+.close{color:#66758b;width:32px;height:32px}
+dialog .heading{margin-bottom:19px}
+dialog .actions{justify-content:end;margin-top:25px}
+dialog label{display:block;font-weight:600;margin:18px 0 7px}
+.wide{width:100%;margin-top:22px}
+.guide{font-size:14px;line-height:1.8}
+.guide h3{margin:16px 0 3px;color:var(--ink);font-size:16px}
+.guide p,.guide ul{margin-bottom:14px;color:var(--text)}
+details{border-top:1px solid var(--edge);padding:10px 0}
+summary{font-weight:600;cursor:pointer;color:var(--blue)}
+details p{margin-top:10px}
+input,textarea,select{border:1px solid #ccd8e8;outline:none;background:#fff;border-radius:10px;padding:11px 14px;width:100%;font-size:16px;min-width:0}
+input:focus,textarea:focus,select:focus{border-color:#6096ff;box-shadow:0 0 0 3px #2671ff15}
+textarea{resize:vertical;line-height:1.75;display:block}
+input::placeholder,textarea::placeholder{color:#8897ae}
+#limit,#autosave{margin-top:7px;font-size:13px}
+.end,.rowbtn>.ico:last-child,.option>.ico,.mobileNav{margin-left:auto;flex:none}
+.rowbtn{width:100%;padding:13px 0;gap:14px;justify-content:start;text-align:left;font-size:16px;border-bottom:1px solid #eaf0f6}
+.rowbtn:last-child{border:0}
+.rowbtn .tile{width:39px;height:39px;border-radius:10px}
+.rowbtn .end,.rowbtn>.ico{color:var(--muted);font-size:14px}
+.rowbtn:hover{color:var(--blue)}
+dialog .rowbtn .end+.ico{margin-left:0}
+.pagehead{justify-content:start;gap:13px;margin-bottom:22px}
+.pagehead>span,.pagehead .link{color:var(--muted)}
+.pagehead .link:hover{color:var(--blue)}
+.mobileNav{display:none}
+.practice{display:grid;grid-template-columns:295px minmax(0,1fr);gap:24px;align-items:start}
+aside{padding:24px}
+.numbers{display:grid;position:relative;grid-template-columns:repeat(5,1fr);gap:9px;margin:22px 0;max-height:390px;overflow-y:auto;scrollbar-width:thin;padding:2px}
+.numbers button,.legend i{background:#f6f8fc;border:1px solid var(--edge);color:#445772;border-radius:9px}
+.numbers button{height:38px;font-size:14px;font-weight:600}
+.numbers .now{outline:2px solid var(--blue);outline-offset:-2px}
+.numbers .now:not(.answered,.correct,.incorrect){color:white;background:var(--blue)}
+.legend{justify-content:space-between;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend i{height:11px;width:11px;border-radius:3px}
+.correct,.good,.good input,.good .letter{color:var(--green)!important;background:#effbf5!important;border-color:#85d9b6!important}
+.incorrect,.miss,.miss input,.miss .letter{color:var(--red)!important;background:#fff3f3!important;border-color:#f6a7ab!important}
+.answered,.selected{color:#235fdf!important;background:#eef5ff!important;border-color:#79a8ff!important}
+article{padding:30px 36px 25px}
+.qmeta,.submitrow,.qfoot,.self,.feedback>div{gap:12px}
+.qmeta{font-size:14px;color:var(--muted)}
+.chip{border-radius:7px;padding:4px 11px;font-size:14px;font-weight:600;color:var(--t);background:var(--p);white-space:nowrap}
+.qmeta b{color:var(--blue);font-size:17px}
+.question{font-size:21px;font-weight:600;line-height:1.8;letter-spacing:0;margin-top:24px;overflow-wrap:anywhere}
+.blank{color:var(--blue);white-space:nowrap;font-weight:500;letter-spacing:1.5px}
+.detail,.reference p,.feedback p{font-size:16px;line-height:1.85;color:#253e5d;margin-top:10px;overflow-wrap:anywhere}
+.rule{font-size:14px;padding:10px 14px;border-radius:8px;background:var(--soft);margin-top:14px;color:#4e6786}
+#fields{margin:25px 0}
+.fill{display:flex;align-items:center;gap:16px;position:relative;font-size:16px;color:var(--text)}
+.fill+.fill{margin-top:16px}
+.fill>span{flex:none}
+.fill input{padding-right:44px}
+.fill svg{position:absolute;right:14px}
+.fill.good,.fill.miss{background:transparent!important}
+.choices{display:grid;gap:12px}
+.tf{grid-template-columns:1fr 1fr}
+.option{justify-content:flex-start;gap:15px;text-align:left;padding:14px 18px;border-radius:12px;border:1px solid #dce4ef;font-size:16px}
+.option:hover{background:#f7faff;border-color:#8eb2fc}
+.letter{height:32px;width:32px;border-radius:9px;background:#f1f5fb;font-weight:600;font-size:16px}
+.selected .letter{background:var(--blue);color:white}
+.qfoot{border-top:1px solid var(--edge);padding-top:22px;margin-top:28px}
+.reference,.feedback{padding:18px 21px;background:#f3f7ff;border:1px solid #dae7ff;border-radius:13px;margin-top:21px;scroll-margin:12px}
+.feedback strong{color:var(--green)}
+.reference h3{color:var(--blue)}
+.reference small{display:block;margin-top:10px}
+.self{margin-top:18px;flex-wrap:wrap;font-size:14px}
+.self .secondary{padding:7px 12px;min-height:37px}
+.filters{gap:10px;margin-bottom:19px}
+.filters button{padding:8px 15px;min-height:38px;font-size:14px}
+.list{padding:6px 24px}
+.list .rowbtn{padding:19px 0}
+.empty{padding:72px 15px;text-align:center}
+.empty>.ico{color:var(--blue);margin-bottom:20px}
+.empty p{margin:12px 0 24px}
+.sheet{padding:28px 34px;overflow:hidden}
+.totals{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:10px 0 30px}
+.totals>div{background:#f5f8fd;padding:18px 4px;text-align:center;color:var(--text);font-size:14px;border-radius:11px}
+.totals b{display:block;font-size:25px}
+.tablewrap{overflow:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{padding:14px;text-align:center;border-bottom:1px solid var(--edge)}
+th{background:#f7f9fd;color:#496080;font-size:14px}
+th:first-child,td:first-child{text-align:left}
+td .track{width:80px;display:inline-block;vertical-align:middle;margin-right:10px}
+.sheet .actions{margin-top:22px}
+
+@media(max-width:1100px){
+ .wrap{width:94%}.card{gap:12px;padding:17px}.dashboard{gap:18px}.cards{gap:12px}
+ .tile{width:44px;height:44px}.summary{padding:0 6%}.ring{width:118px}
+ nav{gap:18px}.brand{font-size:19px}nav button{font-size:14px}
+ .hero{min-height:220px}.intro{padding:32px 4%}.drawing{width:49%;right:0}
+}
+@media(max-width:920px){
+ .top{height:auto;flex-wrap:wrap;padding-top:13px;row-gap:8px}
+ nav{order:3;width:100%;height:48px;justify-content:space-around}
+ .logo{width:34px;height:34px}nav small{top:2px}
+ .dashboard{grid-template-columns:1fr}
+ .summary{flex-direction:row;align-items:center;gap:5%}
+ .visual{border:none}.measures{width:43%;padding-left:5%;border-left:1px solid #e8eef6;margin:22px 0;padding-top:0;padding-bottom:0;gap:12px}
+ .hero{min-height:202px}.large{min-width:130px}.sub{margin:10px 0 20px}
+ .practice{display:block}aside{display:none}.mobileNav{display:flex;min-height:36px;padding:7px 12px;font-size:14px}
+ .totals{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:680px){
+ .wrap{width:92%}main{padding-top:17px}
+ .intro{padding:24px 5%;width:100%}h1{font-size:clamp(21px,5.4vw,28px)}
+ .drawing{width:39%;right:-5%;top:53%}.hero{min-height:0;border-radius:16px}
+ .sub{font-size:13px;gap:5px;margin:10px 0 22px}.sub .ico{width:15px}.sub b{margin:0 4px}
+ .large{min-width:0;padding:9px 14px;font-size:14px;gap:7px;height:41px;min-height:41px}
+ nav{gap:4px;justify-content:space-between}nav button{font-size:14px;gap:4px}nav button .ico{display:none}
+ .help{font-size:13px}.brand{font-size:17px}.dashboard{margin-top:18px;gap:18px}
+ .heading{margin-bottom:11px}.pagehead{margin-bottom:14px;gap:8px}
+ .pagehead .primary{min-height:34px;padding:7px 10px;font-size:13px}
+ .actions{gap:10px}h2{font-size:18px}h3{font-size:16px}
+ .cards{gap:10px}.card{height:auto;display:block;padding:14px;position:relative}
+ .cardtitle{position:absolute;top:16px;left:56px;font-size:15px;line-height:30px}
+ .cardtitle svg{display:none}.tile{height:34px;width:34px;border-radius:10px}.tile svg{width:20px}
+ .cardprogress{font-size:12px;gap:7px}.track{height:5px}.box{border-radius:14px}
+ .summary{display:block;padding:0 7%}.visual{padding:19px 0;border-bottom:1px solid var(--edge)}
+ .ring{width:106px;padding:9px}.ring strong{font-size:24px}
+ .measures{border:none;width:100%;margin:18px 0;padding:0}
+ .metric,.key p{font-size:14px}.metric b,.key b{font-size:16px}
+ footer.wrap,footer .link{font-size:12px}footer.wrap{padding:19px 0}
+ .link{font-size:13px}.sheet,article,dialog{padding:18px}
+ .qmeta,.chip{font-size:13px}.question{font-size:18px;margin-top:18px}
+ .option{padding:12px;gap:10px}.letter{width:27px;height:27px}
+ .tf{grid-template-columns:1fr}.feedback,.reference{padding:13px}
+ .feedback>div{font-size:14px;gap:5px;flex-wrap:wrap}
+ .feedback p,.reference p{font-size:15px}.self{gap:7px}.self .secondary{padding:6px 9px;font-size:13px}
+ .rowbtn{gap:8px;font-size:14px}.list{padding:4px 13px}.list .chip{padding:3px 6px}
+ .qfoot button{padding:8px 13px}.totals{gap:6px}.totals>div{font-size:12px;padding:10px 0}.totals b{font-size:21px}
+ th,td{padding:9px 12px;font-size:14px}td:first-child,th:first-child{background:white;position:sticky;left:0;padding-left:4px}
+}
+@media(max-width:540px){
+ .drawing{width:40%;right:-5%;top:48%}.hero .intro{padding:21px 5%}.hero h1{font-size:clamp(20px,5.25vw,25px)}
+ .hero .sub{margin-bottom:20px}.hero .actions{gap:8px}
+ .large{padding:8px 13px}
+}
+@media(max-width:460px){
+ .hero .drawing{width:40%;top:49%;right:-5%}
+ .hero h1{font-size:clamp(19px,5.3vw,24px)}
+ .hero .intro{padding:21px 4%}.hero .large{padding:7px 12px;font-size:13px;gap:4px;min-height:38px;height:38px}
+ .card{padding:12px}.cardtitle{left:53px;top:14px}
+ nav small{right:-6px;top:-3px;min-width:15px;font-size:10px}
+}
+@media(max-width:390px){
+ .hero .drawing{width:35%;top:51%;right:-4%}
+ .cardtitle{font-size:14px;left:49px}
+ .card{padding:12px 9px}.large .ico{width:15px}nav button{font-size:13px}
+ .pagehead .primary .ico{display:none}
+}
+@media(max-width:350px){
+ .drawing{display:none}.cardtitle{font-size:13px;left:42px}.tile{width:29px}
+ .cardtitle{top:11px}.pagehead h3,.pagehead h2{font-size:14px}.qmeta{gap:6px}
+ footer.wrap{flex-wrap:wrap;gap:7px}
+}
+
+@media(min-width:1101px){
+ .drawing{width:42%;right:4%}
+}
+@media(min-width:921px) and (max-width:1100px){
+ .drawing{width:44%;right:2.5%}
+}
+@media(min-width:921px) and (max-height:810px){
+ .top{height:66px}main{padding-top:22px}.intro{padding-top:26px;padding-bottom:26px}
+ .hero{min-height:210px}.sub{margin:10px 0 21px}.drawing{max-width:423px;right:5%}
+ .dashboard{margin-top:22px}.heading{margin-bottom:12px}
+ .card{height:99px}.visual{padding:14px 0}.ring{width:114px;padding:10px}
+ .measures{gap:14px;padding:20px 3%}footer.wrap{padding:18px 0}
+}
+@media(max-width:680px){
+ .numbers{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .numbers button{font-size:13px}
+}
+@media(max-width:350px){.feedback b.end{width:100%}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap top" id="top"></div></header>
+<div id="warn" role="status" hidden>浏览器未允许本地存储，本次作答只能保留到页面关闭或刷新前。</div>
+<main class="wrap" id="main"></main>
+<footer class="wrap" id="foot"></footer>
+<dialog id="modal" aria-labelledby="mt"></dialog>
+<div id="toast" role="status"></div>
+<template id="art"><svg viewBox="0 0 540 268" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="top" x1="0" x2="0.2" y1="0" y2="1"><stop offset="0.0" stop-color="#a7c1d9"/><stop offset="0.5" stop-color="#637e9b"/><stop offset="1.0" stop-color="#7897b4"/></linearGradient><linearGradient id="side" x1="0" x2="0.2" y1="0" y2="1"><stop offset="0.0" stop-color="#415d7a"/><stop offset="0.5" stop-color="#233e5d"/><stop offset="1.0" stop-color="#172d49"/></linearGradient><linearGradient id="face" x1="0" x2="0.2" y1="0" y2="1"><stop offset="0.0" stop-color="#4d6682"/><stop offset="0.5" stop-color="#2a4563"/><stop offset="1.0" stop-color="#203a57"/></linearGradient><linearGradient id="panel" x1="0" x2="0.2" y1="0" y2="1"><stop offset="0.0" stop-color="#415b78"/><stop offset="1.0" stop-color="#263e5d"/></linearGradient><linearGradient id="blue" x1="0" x2="0.2" y1="0" y2="1"><stop offset="0.0" stop-color="#48a4fb"/><stop offset="0.5" stop-color="#1775e5"/><stop offset="1.0" stop-color="#1057b6"/></linearGradient><linearGradient id="metal" x1="0" x2="0.2" y1="0" y2="1"><stop offset="0.0" stop-color="#a4bdd6"/><stop offset="0.3333333333333333" stop-color="#f8fcff"/><stop offset="0.6666666666666666" stop-color="#bed3ec"/><stop offset="1.0" stop-color="#8baacb"/></linearGradient><linearGradient id="track" x1="0" x2="0.2" y1="0" y2="1"><stop offset="0.0" stop-color="#c2daf6"/><stop offset="0.5" stop-color="#87acd2"/><stop offset="1.0" stop-color="#d3e5fb"/></linearGradient><linearGradient id="tab" x1="0" x2="0.2" y1="0" y2="1"><stop offset="0.0" stop-color="#6886a3"/><stop offset="1.0" stop-color="#2b4a69"/></linearGradient></defs><path d="M24 176h31l43 -34h81" fill="none" stroke="#95c4ff" stroke-width="1.2"/><circle cx="24" cy="176" r="3.1" fill="#edf6ff" stroke="#7eb4f9" stroke-width="1.6"/><path d="M53 65h33l34 26h50" fill="none" stroke="#95c4ff" stroke-width="1.2"/><circle cx="53" cy="65" r="3.1" fill="#edf6ff" stroke="#7eb4f9" stroke-width="1.6"/><path d="M117 33h42l26 21h70" fill="none" stroke="#95c4ff" stroke-width="1.2"/><circle cx="117" cy="33" r="3.1" fill="#edf6ff" stroke="#7eb4f9" stroke-width="1.6"/><path d="M8 115h36l28 22h80" fill="none" stroke="#95c4ff" stroke-width="1.2"/><circle cx="8" cy="115" r="3.1" fill="#edf6ff" stroke="#7eb4f9" stroke-width="1.6"/><path d="M450 46h38l26 -23h40" fill="none" stroke="#95c4ff" stroke-width="1.2"/><circle cx="450" cy="46" r="3.1" fill="#edf6ff" stroke="#7eb4f9" stroke-width="1.6"/><path d="M475 181h29l35 27h60" fill="none" stroke="#95c4ff" stroke-width="1.2"/><circle cx="475" cy="181" r="3.1" fill="#edf6ff" stroke="#7eb4f9" stroke-width="1.6"/><path d="M440 230h40l36 -31h90" fill="none" stroke="#95c4ff" stroke-width="1.2"/><circle cx="440" cy="230" r="3.1" fill="#edf6ff" stroke="#7eb4f9" stroke-width="1.6"/><path d="M36 231h42l37 -34h117" fill="none" stroke="#95c4ff" stroke-width="1.2"/><circle cx="36" cy="231" r="3.1" fill="#edf6ff" stroke="#7eb4f9" stroke-width="1.6"/><path d="M422 15h-27l-29 23h-90" fill="none" stroke="#95c4ff" stroke-width="1.2"/><circle cx="422" cy="15" r="3.1" fill="#edf6ff" stroke="#7eb4f9" stroke-width="1.6"/><path d="M504 84h-32l-28 21h-50" fill="none" stroke="#95c4ff" stroke-width="1.2"/><circle cx="504" cy="84" r="3.1" fill="#edf6ff" stroke="#7eb4f9" stroke-width="1.6"/><path d="M93 253h65l46 -35h50" fill="none" stroke="#95c4ff" stroke-width="1.2"/><circle cx="93" cy="253" r="3.1" fill="#edf6ff" stroke="#7eb4f9" stroke-width="1.6"/><g transform="matrix(1 -.16 0 1 155 116)"><ellipse cx="119" cy="144" rx="166" ry="22" fill="#2351a0" opacity=".038"/><ellipse cx="119" cy="143" rx="162" ry="21" fill="#2351a0" opacity=".038"/><ellipse cx="119" cy="142" rx="158" ry="20" fill="#2351a0" opacity=".038"/><ellipse cx="119" cy="141" rx="154" ry="19" fill="#2351a0" opacity=".038"/><ellipse cx="119" cy="140" rx="150" ry="18" fill="#2351a0" opacity=".038"/><ellipse cx="119" cy="139" rx="146" ry="17" fill="#2351a0" opacity=".038"/><ellipse cx="119" cy="138" rx="142" ry="16" fill="#2351a0" opacity=".038"/><ellipse cx="119" cy="137" rx="138" ry="15" fill="#2351a0" opacity=".038"/><ellipse cx="119" cy="136" rx="134" ry="14" fill="#2351a0" opacity=".038"/><rect x="-111" y="10" width="454" height="69" rx="2" fill="url(#metal)" /><rect x="-111" y="17" width="454" height="54" rx="0" fill="url(#track)" /><rect x="-111" y="9" width="454" height="3" rx="0" fill="#f8fdff" /><rect x="-111" y="76" width="454" height="4" rx="0" fill="#8aaacf" /><rect x="-104" y="37" width="23" height="11" rx="5" fill="#769bc4" /><rect x="-104" y="39" width="23" height="9" rx="5" fill="#deedff" /><rect x="-69" y="37" width="23" height="11" rx="5" fill="#769bc4" /><rect x="-69" y="39" width="23" height="9" rx="5" fill="#deedff" /><rect x="-34" y="37" width="23" height="11" rx="5" fill="#769bc4" /><rect x="-34" y="39" width="23" height="9" rx="5" fill="#deedff" /><rect x="1" y="37" width="23" height="11" rx="5" fill="#769bc4" /><rect x="1" y="39" width="23" height="9" rx="5" fill="#deedff" /><rect x="36" y="37" width="23" height="11" rx="5" fill="#769bc4" /><rect x="36" y="39" width="23" height="9" rx="5" fill="#deedff" /><rect x="71" y="37" width="23" height="11" rx="5" fill="#769bc4" /><rect x="71" y="39" width="23" height="9" rx="5" fill="#deedff" /><rect x="106" y="37" width="23" height="11" rx="5" fill="#769bc4" /><rect x="106" y="39" width="23" height="9" rx="5" fill="#deedff" /><rect x="141" y="37" width="23" height="11" rx="5" fill="#769bc4" /><rect x="141" y="39" width="23" height="9" rx="5" fill="#deedff" /><rect x="176" y="37" width="23" height="11" rx="5" fill="#769bc4" /><rect x="176" y="39" width="23" height="9" rx="5" fill="#deedff" /><rect x="211" y="37" width="23" height="11" rx="5" fill="#769bc4" /><rect x="211" y="39" width="23" height="9" rx="5" fill="#deedff" /><rect x="246" y="37" width="23" height="11" rx="5" fill="#769bc4" /><rect x="246" y="39" width="23" height="9" rx="5" fill="#deedff" /><rect x="281" y="37" width="23" height="11" rx="5" fill="#769bc4" /><rect x="281" y="39" width="23" height="9" rx="5" fill="#deedff" /><rect x="316" y="37" width="23" height="11" rx="5" fill="#769bc4" /><rect x="316" y="39" width="23" height="9" rx="5" fill="#deedff" /><path d="M-111 72H343M-111 17H343" fill="none" stroke="#f7fcff" stroke-width="2"/><path d="M0 0L-66 -49V84L0 133Z" fill="url(#side)" /><path d="M-65 -48V83L0 132" fill="none" stroke="#60809e" stroke-width="1"/><rect x="-61.0" y="-40.14" width="2.8" height="31" rx="1" fill="#142c48" /><rect x="-61.0" y="53.86" width="2.8" height="28" rx="1" fill="#132b45" /><rect x="-55.7" y="-36.218" width="2.8" height="31" rx="1" fill="#142c48" /><rect x="-55.7" y="57.782" width="2.8" height="28" rx="1" fill="#132b45" /><rect x="-50.4" y="-32.296" width="2.8" height="31" rx="1" fill="#142c48" /><rect x="-50.4" y="61.704" width="2.8" height="28" rx="1" fill="#132b45" /><rect x="-45.1" y="-28.374000000000002" width="2.8" height="31" rx="1" fill="#142c48" /><rect x="-45.1" y="65.626" width="2.8" height="28" rx="1" fill="#132b45" /><rect x="-39.8" y="-24.451999999999998" width="2.8" height="31" rx="1" fill="#142c48" /><rect x="-39.8" y="69.548" width="2.8" height="28" rx="1" fill="#132b45" /><rect x="-34.5" y="-20.53" width="2.8" height="31" rx="1" fill="#142c48" /><rect x="-34.5" y="73.47" width="2.8" height="28" rx="1" fill="#132b45" /><rect x="-29.200000000000003" y="-16.608" width="2.8" height="31" rx="1" fill="#142c48" /><rect x="-29.200000000000003" y="77.392" width="2.8" height="28" rx="1" fill="#132b45" /><rect x="-23.9" y="-12.686" width="2.8" height="31" rx="1" fill="#142c48" /><rect x="-23.9" y="81.314" width="2.8" height="28" rx="1" fill="#132b45" /><rect x="-18.6" y="-8.764000000000001" width="2.8" height="31" rx="1" fill="#142c48" /><rect x="-18.6" y="85.236" width="2.8" height="28" rx="1" fill="#132b45" /><rect x="-13.300000000000004" y="-4.842000000000002" width="2.8" height="31" rx="1" fill="#142c48" /><rect x="-13.300000000000004" y="89.158" width="2.8" height="28" rx="1" fill="#132b45" /><rect x="-8.0" y="-0.9199999999999999" width="2.8" height="31" rx="1" fill="#142c48" /><rect x="-8.0" y="93.08" width="2.8" height="28" rx="1" fill="#132b45" /><path d="M-61 0l54 40v53l-54 -40Z" fill="#263f5a" /><path d="M-61 0l54 40v53" fill="none" stroke="#59738f" stroke-width="1"/><g transform="matrix(.88 .65 0 1 -52 20)"><rect x="0" y="0" width="38" height="24" rx="1" fill="#8ba6c1" /><rect x="4" y="4.0" width="29" height="1.5" rx="0" fill="#43617c" /><rect x="4" y="7.6" width="19" height="1.5" rx="0" fill="#43617c" /><rect x="4" y="11.2" width="30" height="1.5" rx="0" fill="#43617c" /><rect x="4" y="14.8" width="24" height="1.5" rx="0" fill="#43617c" /><rect x="4" y="18.4" width="14" height="1.5" rx="0" fill="#43617c" /></g><g transform="translate(0 0)"><path d="M0 0l-66 -49h167l66 49Z" fill="url(#top)" /><path d="M0 0l-66 -49h167" fill="none" stroke="#cfdef2" stroke-width="1"/><path d="M-53 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-51 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-48 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-46 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-43 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-41 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-38 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-36 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-33 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-31 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-28 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-26 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-23 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-21 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-18 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-16 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-13 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-11 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-8 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-6 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-3 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-1 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M2 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M4 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M7 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M9 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M12 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M14 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M17 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M19 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M22 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M24 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M27 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M29 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M32 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M34 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M37 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M39 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M42 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M44 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M47 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M49 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M52 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M54 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M57 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M59 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M62 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M64 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M67 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M69 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M72 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M74 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M77 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M79 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M82 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M84 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M87 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M89 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M92 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M94 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M97 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M99 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M102 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M104 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M0 0l-24 -18h167l24 18Z" fill="#46627e" /><path d="M-23 -18h167" fill="none" stroke="#233d5b" stroke-width="2"/><rect x="0" y="0" width="167" height="133" rx="1" fill="url(#face)" /><path d="M0 132V0h167" fill="none" stroke="#7894ab" stroke-width="1.3"/><path d="M166 0V132H0" fill="none" stroke="#132943" stroke-width="2"/><ellipse cx="-4" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="-4" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M-6 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="3" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="4" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="3" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="4" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="4.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="4.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="5" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="5" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M3 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="12" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="13" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="12" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="13" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="13.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="13.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="14" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="14" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M12 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="21" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="22" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="21" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="22" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="22.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="22.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="23" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="23" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M21 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="30" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="31" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="30" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="31" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="31.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="31.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="32" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="32" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M30 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="39" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="40" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="39" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="40" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="40.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="40.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="41" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="41" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M39 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="48" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="49" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="48" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="49" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="49.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="49.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="50" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="50" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M48 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="57" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="58" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="57" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="58" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="58.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="58.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="59" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="59" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M57 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="66" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="67" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="66" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="67" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="67.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="67.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="68" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="68" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M66 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="75" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="76" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="75" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="76" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="76.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="76.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="77" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="77" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M75 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="84" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="85" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="84" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="85" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="85.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="85.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="86" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="86" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M84 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="93" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="94" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="93" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="94" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="94.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="94.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="95" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="95" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M93 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="102" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="103" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="102" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="103" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="103.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="103.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="104" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="104" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M102 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="111" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="112" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="111" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="112" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="112.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="112.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="113" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="113" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M111 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="120" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="121" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="120" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="121" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="121.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="121.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="122" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="122" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M120 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="129" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="130" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="129" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="130" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="130.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="130.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="131" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="131" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M129 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="138" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="139" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="138" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="139" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="139.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="139.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="140" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="140" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M138 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="147" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="148" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="147" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="148" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="148.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="148.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="149" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="149" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M147 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="156" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="157" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="156" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="157" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="157.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="157.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="2" y="18" width="163" height="92" rx="1.5" fill="#12263f" /><rect x="3" y="19" width="161" height="88" rx="1.4" fill="url(#panel)" /><rect x="3" y="19" width="161" height="1" rx="0" fill="#718eab" /><rect x="4" y="103" width="159" height="3" rx="0" fill="#3e5873" /><rect x="4" y="23" width="159" height="16" rx="0.6" fill="url(#blue)" /><text x="11" y="35" font-family="Arial,sans-serif" font-weight="bold" font-size="12" fill="white">PLC</text><text x="105" y="34" font-family="Arial,sans-serif" font-weight="600" font-size="8" fill="#e8f4ff">CPU  1214C</text><text x="111" y="48" font-family="Arial,sans-serif" font-weight="600" font-size="6" fill="#b4c7d9">DC / DC / DC</text><rect x="10" y="48" width="5" height="4" rx="0.8" fill="#5ef2b7" /><text x="19" y="52" font-family="Arial,sans-serif" font-weight="600" font-size="5.4" fill="#e8f4ff">RUN / STOP</text><rect x="10" y="57" width="5" height="4" rx="0.8" fill="#132b42" /><text x="19" y="61" font-family="Arial,sans-serif" font-weight="600" font-size="5.4" fill="#e8f4ff">ERROR</text><rect x="10" y="66" width="5" height="4" rx="0.8" fill="#132b42" /><text x="19" y="70" font-family="Arial,sans-serif" font-weight="600" font-size="5.4" fill="#e8f4ff">MAINT</text><rect x="9" y="80" width="37" height="15" rx="2" fill="#1a344f" /><rect x="11" y="82" width="33" height="11" rx="1" fill="#405b73" /><text x="14" y="90" font-family="Arial,sans-serif" font-weight="600" font-size="5.2" fill="#e8f4ff">ETHERNET</text><rect x="56" y="44" width="1" height="55" rx="0" fill="#122944" /><rect x="57" y="44" width="1" height="55" rx="0" fill="#536d88" /><text x="67" y="64" font-family="Arial,sans-serif" font-weight="600" font-size="6" fill="#e8f4ff">DI</text><text x="67" y="86" font-family="Arial,sans-serif" font-weight="600" font-size="6" fill="#e8f4ff">DQ</text><rect x="81" y="60" width="5" height="4" rx="0.5" fill="#6eecca" /><text x="82" y="70" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">0</text><rect x="81" y="82" width="5" height="4" rx="0.5" fill="#6eecca" /><text x="82" y="92" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">0</text><rect x="90" y="60" width="5" height="4" rx="0.5" fill="#122842" /><text x="91" y="70" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">1</text><rect x="90" y="82" width="5" height="4" rx="0.5" fill="#122842" /><text x="91" y="92" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">1</text><rect x="99" y="60" width="5" height="4" rx="0.5" fill="#6eecca" /><text x="100" y="70" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">2</text><rect x="99" y="82" width="5" height="4" rx="0.5" fill="#122842" /><text x="100" y="92" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">2</text><rect x="108" y="60" width="5" height="4" rx="0.5" fill="#122842" /><text x="109" y="70" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">3</text><rect x="108" y="82" width="5" height="4" rx="0.5" fill="#6eecca" /><text x="109" y="92" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">3</text><rect x="117" y="60" width="5" height="4" rx="0.5" fill="#122842" /><text x="118" y="70" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">4</text><rect x="117" y="82" width="5" height="4" rx="0.5" fill="#122842" /><text x="118" y="92" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">4</text><rect x="126" y="60" width="5" height="4" rx="0.5" fill="#6eecca" /><text x="127" y="70" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">5</text><rect x="126" y="82" width="5" height="4" rx="0.5" fill="#6eecca" /><text x="127" y="92" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">5</text><rect x="135" y="60" width="5" height="4" rx="0.5" fill="#122842" /><text x="136" y="70" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">6</text><rect x="135" y="82" width="5" height="4" rx="0.5" fill="#122842" /><text x="136" y="92" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">6</text><rect x="144" y="60" width="5" height="4" rx="0.5" fill="#6eecca" /><text x="145" y="70" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">7</text><rect x="144" y="82" width="5" height="4" rx="0.5" fill="#122842" /><text x="145" y="92" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#c0d8ec">7</text></g><g transform="translate(168 0)"><path d="M0 0l-66 -49h60l66 49Z" fill="url(#top)" /><path d="M0 0l-66 -49h60" fill="none" stroke="#cfdef2" stroke-width="1"/><path d="M-53 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-51 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-48 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-46 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-43 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-41 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-38 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-36 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-33 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-31 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-28 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-26 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-23 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-21 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-18 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-16 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-13 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-11 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-8 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-6 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-3 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-1 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M0 0l-24 -18h60l24 18Z" fill="#46627e" /><path d="M-23 -18h60" fill="none" stroke="#233d5b" stroke-width="2"/><rect x="0" y="0" width="60" height="133" rx="1" fill="url(#face)" /><path d="M0 132V0h60" fill="none" stroke="#7894ab" stroke-width="1.3"/><path d="M59 0V132H0" fill="none" stroke="#132943" stroke-width="2"/><ellipse cx="-4" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="-4" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M-6 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="3" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="4" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="3" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="4" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="4.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="4.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="5" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="5" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M3 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="12" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="13" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="12" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="13" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="13.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="13.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="14" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="14" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M12 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="21" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="22" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="21" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="22" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="22.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="22.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="23" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="23" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M21 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="30" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="31" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="30" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="31" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="31.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="31.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="32" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="32" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M30 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="39" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="40" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="39" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="40" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="40.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="40.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="41" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="41" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M39 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="48" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="49" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="48" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="49" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="49.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="49.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="2" y="18" width="56" height="92" rx="1.5" fill="#12263f" /><rect x="3" y="19" width="54" height="88" rx="1.4" fill="url(#panel)" /><rect x="3" y="19" width="54" height="1" rx="0" fill="#718eab" /><rect x="4" y="103" width="52" height="3" rx="0" fill="#3e5873" /><rect x="4" y="23" width="52" height="16" rx="0.6" fill="url(#blue)" /><text x="10" y="34" font-family="Arial,sans-serif" font-weight="600" font-size="8" fill="#e8f4ff">SM 1221</text><text x="10" y="50" font-family="Arial,sans-serif" font-weight="600" font-size="6.8" fill="#e8f4ff">DI  16x24V</text><rect x="11" y="56.0" width="5" height="3" rx="0.5" fill="#14293e" /><text x="19" y="59.0" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">0</text><rect x="34" y="56.0" width="5" height="3" rx="0.5" fill="#67efc8" /><text x="42" y="59.0" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">0</text><rect x="11" y="61.6" width="5" height="3" rx="0.5" fill="#14293e" /><text x="19" y="64.6" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">1</text><rect x="34" y="61.6" width="5" height="3" rx="0.5" fill="#67efc8" /><text x="42" y="64.6" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">1</text><rect x="11" y="67.2" width="5" height="3" rx="0.5" fill="#14293e" /><text x="19" y="70.2" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">2</text><rect x="34" y="67.2" width="5" height="3" rx="0.5" fill="#14293e" /><text x="42" y="70.2" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">2</text><rect x="11" y="72.8" width="5" height="3" rx="0.5" fill="#14293e" /><text x="19" y="75.8" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">3</text><rect x="34" y="72.8" width="5" height="3" rx="0.5" fill="#14293e" /><text x="42" y="75.8" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">3</text><rect x="11" y="78.4" width="5" height="3" rx="0.5" fill="#14293e" /><text x="19" y="81.4" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">4</text><rect x="34" y="78.4" width="5" height="3" rx="0.5" fill="#14293e" /><text x="42" y="81.4" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">4</text><rect x="11" y="84.0" width="5" height="3" rx="0.5" fill="#67efc8" /><text x="19" y="87.0" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">5</text><rect x="34" y="84.0" width="5" height="3" rx="0.5" fill="#14293e" /><text x="42" y="87.0" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">5</text><rect x="11" y="89.6" width="5" height="3" rx="0.5" fill="#67efc8" /><text x="19" y="92.6" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">6</text><rect x="34" y="89.6" width="5" height="3" rx="0.5" fill="#14293e" /><text x="42" y="92.6" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">6</text><rect x="11" y="95.19999999999999" width="5" height="3" rx="0.5" fill="#14293e" /><text x="19" y="98.19999999999999" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">7</text><rect x="34" y="95.19999999999999" width="5" height="3" rx="0.5" fill="#67efc8" /><text x="42" y="98.19999999999999" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">7</text></g><g transform="translate(229 0)"><path d="M0 0l-66 -49h60l66 49Z" fill="url(#top)" /><path d="M0 0l-66 -49h60" fill="none" stroke="#cfdef2" stroke-width="1"/><path d="M-53 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-51 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-48 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-46 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-43 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-41 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-38 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-36 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-33 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-31 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-28 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-26 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-23 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-21 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-18 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-16 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-13 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-11 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-8 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-6 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M-3 -45l31 23" fill="none" stroke="#294763" stroke-width="2.6"/><path d="M-1 -45l31 23" fill="none" stroke="#96afc8" stroke-width="0.7"/><path d="M0 0l-24 -18h60l24 18Z" fill="#46627e" /><path d="M-23 -18h60" fill="none" stroke="#233d5b" stroke-width="2"/><rect x="0" y="0" width="60" height="133" rx="1" fill="url(#face)" /><path d="M0 132V0h60" fill="none" stroke="#7894ab" stroke-width="1.3"/><path d="M59 0V132H0" fill="none" stroke="#132943" stroke-width="2"/><ellipse cx="-4" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="-4" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M-6 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="3" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="4" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="3" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="4" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="4.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="4.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="5" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="5" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M3 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="12" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="13" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="12" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="13" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="13.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="13.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="14" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="14" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M12 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="21" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="22" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="21" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="22" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="22.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="22.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="23" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="23" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M21 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="30" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="31" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="30" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="31" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="31.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="31.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="32" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="32" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M30 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="39" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="40" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="39" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="40" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="40.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="40.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><ellipse cx="41" cy="-8.5" rx="3.65" ry="3.2" fill="#172f4b"/><ellipse cx="41" cy="-8" rx="2.8" ry="2.3" fill="#a9bdca"/><path d="M39 -7l4 -2" fill="none" stroke="#384d60" stroke-width="1.2"/><rect x="48" y="4" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="49" y="5" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="48" y="118" width="6.6" height="7" rx="0.8" fill="#0c2139" /><rect x="49" y="119" width="4.4" height="2" rx="0.4" fill="#607884" /><rect x="49.2" y="14" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="49.2" y="113" width="3.4" height="1" rx="0" fill="#9aafc0" /><rect x="2" y="18" width="56" height="92" rx="1.5" fill="#12263f" /><rect x="3" y="19" width="54" height="88" rx="1.4" fill="url(#panel)" /><rect x="3" y="19" width="54" height="1" rx="0" fill="#718eab" /><rect x="4" y="103" width="52" height="3" rx="0" fill="#3e5873" /><rect x="4" y="23" width="52" height="16" rx="0.6" fill="url(#blue)" /><text x="10" y="34" font-family="Arial,sans-serif" font-weight="600" font-size="8" fill="#e8f4ff">SM 1222</text><text x="10" y="50" font-family="Arial,sans-serif" font-weight="600" font-size="6.8" fill="#e8f4ff">DQ 16x24V</text><rect x="11" y="56.0" width="5" height="3" rx="0.5" fill="#14293e" /><text x="19" y="59.0" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">0</text><rect x="34" y="56.0" width="5" height="3" rx="0.5" fill="#14293e" /><text x="42" y="59.0" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">0</text><rect x="11" y="61.6" width="5" height="3" rx="0.5" fill="#67efc8" /><text x="19" y="64.6" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">1</text><rect x="34" y="61.6" width="5" height="3" rx="0.5" fill="#14293e" /><text x="42" y="64.6" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">1</text><rect x="11" y="67.2" width="5" height="3" rx="0.5" fill="#67efc8" /><text x="19" y="70.2" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">2</text><rect x="34" y="67.2" width="5" height="3" rx="0.5" fill="#14293e" /><text x="42" y="70.2" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">2</text><rect x="11" y="72.8" width="5" height="3" rx="0.5" fill="#14293e" /><text x="19" y="75.8" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">3</text><rect x="34" y="72.8" width="5" height="3" rx="0.5" fill="#67efc8" /><text x="42" y="75.8" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">3</text><rect x="11" y="78.4" width="5" height="3" rx="0.5" fill="#14293e" /><text x="19" y="81.4" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">4</text><rect x="34" y="78.4" width="5" height="3" rx="0.5" fill="#67efc8" /><text x="42" y="81.4" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">4</text><rect x="11" y="84.0" width="5" height="3" rx="0.5" fill="#14293e" /><text x="19" y="87.0" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">5</text><rect x="34" y="84.0" width="5" height="3" rx="0.5" fill="#14293e" /><text x="42" y="87.0" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">5</text><rect x="11" y="89.6" width="5" height="3" rx="0.5" fill="#14293e" /><text x="19" y="92.6" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">6</text><rect x="34" y="89.6" width="5" height="3" rx="0.5" fill="#14293e" /><text x="42" y="92.6" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">6</text><rect x="11" y="95.19999999999999" width="5" height="3" rx="0.5" fill="#14293e" /><text x="19" y="98.19999999999999" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">7</text><rect x="34" y="95.19999999999999" width="5" height="3" rx="0.5" fill="#14293e" /><text x="42" y="98.19999999999999" font-family="Arial,sans-serif" font-weight="600" font-size="4.6" fill="#e8f4ff">7</text></g></g></svg></template>
+<script>'use strict';
+const bank=[{"id":0,"t":0,"n":1,"body":"PLC的基本工作过程包括输入采样、________和输出刷新三个阶段。","key":"程序执行"},{"id":1,"t":0,"n":2,"body":"S7-1200 CPU的三种工作模式是STOP、________和RUN。","key":"STARTUP"},{"id":2,"t":0,"n":3,"body":"输入映像区通常用字母________表示，输出映像区用字母________表示。","key":"I；Q"},{"id":3,"t":0,"n":4,"body":"内部位存储区通常用字母________表示。","key":"M"},{"id":4,"t":0,"n":5,"body":"MB20占用________个字节，MW20占用________个字节，MD20占用________个字节。","key":"1；2；4"},{"id":5,"t":0,"n":6,"body":"BOOL数据类型通常用于表示________状态。","key":"布尔/逻辑"},{"id":6,"t":0,"n":7,"body":"REAL数据类型为________位浮点数。","key":"32"},{"id":7,"t":0,"n":8,"body":"TON定时器的中文名称是________延时定时器。","key":"接通"},{"id":8,"t":0,"n":9,"body":"TOF定时器的中文名称是________延时定时器。","key":"关断"},{"id":9,"t":0,"n":10,"body":"TP定时器用于产生持续时间由预设值决定的________。","key":"脉冲"},{"id":10,"t":0,"n":11,"body":"TONR是________型接通延时定时器。","key":"保持"},{"id":11,"t":0,"n":12,"body":"定时器的PT表示________时间，ET表示________时间。","key":"预设；已经过"},{"id":12,"t":0,"n":13,"body":"加计数器CTU的当前计数值达到PV时，输出Q通常置________。","key":"1"},{"id":13,"t":0,"n":14,"body":"CTUD同时具有________计数和________计数功能。","key":"加；减"},{"id":14,"t":0,"n":15,"body":"检测信号由0变为1称为________沿。","key":"上升"},{"id":15,"t":0,"n":16,"body":"检测信号由1变为0称为________沿。","key":"下降"},{"id":16,"t":0,"n":17,"body":"梯形图触点串联对应逻辑________，并联对应逻辑________。","key":"与；或"},{"id":17,"t":0,"n":18,"body":"PLC程序块中，OB的中文名称是________块。","key":"组织"},{"id":18,"t":0,"n":19,"body":"FB调用时通常配套使用________数据块保存实例数据。","key":"背景"},{"id":19,"t":0,"n":20,"body":"FC适合封装可重复调用的________逻辑。","key":"通用/功能"},{"id":20,"t":0,"n":21,"body":"DB的中文名称是________块。","key":"数据"},{"id":21,"t":0,"n":22,"body":"SFC主要由步、动作、转换和________组成。","key":"有向连线"},{"id":22,"t":0,"n":23,"body":"SFC的三种基本结构是单序列、选择序列和________序列。","key":"并列"},{"id":23,"t":0,"n":24,"body":"PLC常见数字量输出类型有继电器、晶体管和________。","key":"晶闸管"},{"id":24,"t":0,"n":25,"body":"适合高速直流脉冲控制的输出类型通常是________输出。","key":"晶体管"},{"id":25,"t":0,"n":26,"body":"热继电器主要用于电动机的________保护。","key":"过载"},{"id":26,"t":0,"n":27,"body":"熔断器主要用于电路的________保护。","key":"短路"},{"id":27,"t":0,"n":28,"body":"电动机正反转控制中，防止两个方向接触器同时吸合的措施称为________。","key":"互锁"},{"id":28,"t":0,"n":29,"body":"启动按钮与接触器辅助常开触点并联实现________。","key":"自锁"},{"id":29,"t":0,"n":30,"body":"STEP 7 / TIA Portal中，编写程序前通常先进行设备________。","key":"组态"},{"id":30,"t":1,"n":1,"body":"PLC最初主要用于替代哪类控制系统？","key":"B","opts":["计算机网络","继电器—接触器控制","液压控制","模拟仪表"]},{"id":31,"t":1,"n":2,"body":"PLC循环扫描的正确基本顺序是？","key":"B","opts":["程序执行—输入采样—输出刷新","输入采样—程序执行—输出刷新","输出刷新—程序执行—输入采样","输入采样—输出刷新—程序执行"]},{"id":32,"t":1,"n":3,"body":"S7-1200处于STOP模式时，CPU通常会？","key":"B","opts":["持续执行OB1","停止执行用户程序","只执行定时器","强制所有输出为1"]},{"id":33,"t":1,"n":4,"body":"地址MW20表示？","key":"B","opts":["20号位","从MB20开始的两个字节","20号双字节","第20个数据块"]},{"id":34,"t":1,"n":5,"body":"下列数据类型中，通常占32位的是？","key":"D","opts":["BOOL","BYTE","INT","REAL"]},{"id":35,"t":1,"n":6,"body":"S7-1200中，通常用于循环执行主程序的组织块是？","key":"A","opts":["OB1","DB1","FC1","FB1"]},{"id":36,"t":1,"n":7,"body":"下列程序块中，具有背景数据块以保存实例数据的是？","key":"B","opts":["FC","FB","OB","全局DB"]},{"id":37,"t":1,"n":8,"body":"下列哪项最符合FC的特点？","key":"B","opts":["必须有背景DB","无专属背景DB，适合通用功能","只能处理中断","只能存储数据"]},{"id":38,"t":1,"n":9,"body":"适合高速直流脉冲控制的数字量输出类型是？","key":"B","opts":["继电器","晶体管","晶闸管","机械触点"]},{"id":39,"t":1,"n":10,"body":"下列哪种输出方式具有机械触点？","key":"C","opts":["晶体管","晶闸管","继电器","高速脉冲输出"]},{"id":40,"t":1,"n":11,"body":"TON定时器的功能是？","key":"A","opts":["输入接通后延时接通输出","输入断开后延时断开输出","固定周期振荡","计数减1"]},{"id":41,"t":1,"n":12,"body":"TOF定时器的主要功能是？","key":"B","opts":["接通延时","关断延时","加计数","脉冲计数"]},{"id":42,"t":1,"n":13,"body":"需要在触发后输出一个预设宽度脉冲，优先考虑？","key":"C","opts":["TON","TOF","TP","CTD"]},{"id":43,"t":1,"n":14,"body":"具有累计计时保持特征的定时器是？","key":"D","opts":["TON","TOF","TP","TONR"]},{"id":44,"t":1,"n":15,"body":"定时器PT参数表示？","key":"B","opts":["当前输出","预设时间","经过时间","复位状态"]},{"id":45,"t":1,"n":16,"body":"CTU是？","key":"B","opts":["减计数器","加计数器","加减计数器","高速定时器"]},{"id":46,"t":1,"n":17,"body":"计数器CV通常表示？","key":"B","opts":["预设值","当前计数值","输出电压","计时值"]},{"id":47,"t":1,"n":18,"body":"P_TRIG通常用于检测？","key":"A","opts":["上升沿","下降沿","持续高电平","持续低电平"]},{"id":48,"t":1,"n":19,"body":"梯形图中三个常开触点串联，对应的逻辑关系是？","key":"B","opts":["或","与","非","异或"]},{"id":49,"t":1,"n":20,"body":"梯形图中多个支路并联，对应的逻辑关系通常是？","key":"B","opts":["与","或","非","取反"]},{"id":50,"t":1,"n":21,"body":"正反转控制中，正转回路串入反转接触器常闭辅助触点，主要实现？","key":"B","opts":["自锁","电气互锁","延时","计数"]},{"id":51,"t":1,"n":22,"body":"热继电器主要用于？","key":"B","opts":["短路保护","过载保护","欠压调速","功率因数补偿"]},{"id":52,"t":1,"n":23,"body":"熔断器主要用于？","key":"A","opts":["短路保护","长期过载调速","温度显示","位置检测"]},{"id":53,"t":1,"n":24,"body":"SFC中的“步”表示？","key":"B","opts":["时间长度","系统工作状态","输入地址","数据类型"]},{"id":54,"t":1,"n":25,"body":"选择序列的特点是？","key":"B","opts":["所有分支同时执行","按条件选择一条分支","不能设置转换条件","只能有一个步"]},{"id":55,"t":1,"n":26,"body":"并列序列的特点是？","key":"B","opts":["只执行一个分支","多个分支可同时执行，汇合时需满足同步条件","没有动作","不能用于顺序控制"]},{"id":56,"t":1,"n":27,"body":"全局DB的主要用途是？","key":"A","opts":["存储可供多个程序块访问的数据","执行主循环","替代CPU","只存储输入端子"]},{"id":57,"t":1,"n":28,"body":"结构化编程的主要优点是？","key":"B","opts":["增加硬接线","提高复用性、可读性和维护性","取消所有变量","只能用于小程序"]},{"id":58,"t":1,"n":29,"body":"PLC项目下载前通常应先进行？","key":"B","opts":["随机断电","编译检查","删除硬件组态","拔掉CPU"]},{"id":59,"t":1,"n":30,"body":"PLC在线监控常用于？","key":"A","opts":["观察变量和程序运行状态","改变电机绕组","替代过载保护","自动修复所有硬件故障"]},{"id":60,"t":2,"n":1,"body":"PLC采用循环扫描方式执行用户程序。（ ）","key":"√"},{"id":61,"t":2,"n":2,"body":"输入采样阶段会读取输入信号并更新输入映像区。（ ）","key":"√"},{"id":62,"t":2,"n":3,"body":"在常规循环扫描中，程序执行时读取的输入状态通常来自输入映像区。（ ）","key":"√"},{"id":63,"t":2,"n":4,"body":"MW20只占用一个字节。（ ）","key":"×"},{"id":64,"t":2,"n":5,"body":"REAL通常是32位浮点数据类型。（ ）","key":"√"},{"id":65,"t":2,"n":6,"body":"FB通常通过背景数据块保存实例数据。（ ）","key":"√"},{"id":66,"t":2,"n":7,"body":"FC一定具有专属背景数据块。（ ）","key":"×"},{"id":67,"t":2,"n":8,"body":"晶体管输出通常适合直流负载和较高速的开关控制。（ ）","key":"√"},{"id":68,"t":2,"n":9,"body":"继电器输出具有机械触点，通常响应速度比晶体管输出慢。（ ）","key":"√"},{"id":69,"t":2,"n":10,"body":"晶闸管输出通常用于交流负载控制。（ ）","key":"√"},{"id":70,"t":2,"n":11,"body":"TON在输入接通后立即使Q置1。（ ）","key":"×"},{"id":71,"t":2,"n":12,"body":"TOF在输入断开后可以实现延时关断。（ ）","key":"√"},{"id":72,"t":2,"n":13,"body":"TP可用于产生固定宽度的脉冲输出。（ ）","key":"√"},{"id":73,"t":2,"n":14,"body":"TONR具有保持累计计时值的特征。（ ）","key":"√"},{"id":74,"t":2,"n":15,"body":"CTU用于对有效计数脉冲进行加计数。（ ）","key":"√"},{"id":75,"t":2,"n":16,"body":"CTD是加计数器。（ ）","key":"×"},{"id":76,"t":2,"n":17,"body":"P_TRIG用于检测信号上升沿。（ ）","key":"√"},{"id":77,"t":2,"n":18,"body":"梯形图常闭触点的逻辑含义是对对应逻辑状态取反。（ ）","key":"√"},{"id":78,"t":2,"n":19,"body":"自锁通常通过将接触器辅助常开触点并联在启动按钮两端实现。（ ）","key":"√"},{"id":79,"t":2,"n":20,"body":"互锁的目的之一是防止正反转接触器同时吸合。（ ）","key":"√"},{"id":80,"t":2,"n":21,"body":"热继电器主要承担短路保护。（ ）","key":"×"},{"id":81,"t":2,"n":22,"body":"熔断器主要用于短路保护。（ ）","key":"√"},{"id":82,"t":2,"n":23,"body":"SFC由步、动作、转换和有向连线等元素构成。（ ）","key":"√"},{"id":83,"t":2,"n":24,"body":"选择序列中多个分支必然同时执行。（ ）","key":"×"},{"id":84,"t":2,"n":25,"body":"并列序列的多个分支可以同时执行。（ ）","key":"√"},{"id":85,"t":2,"n":26,"body":"OB1通常承担循环程序执行任务。（ ）","key":"√"},{"id":86,"t":2,"n":27,"body":"全局DB只能被创建它的FC访问。（ ）","key":"×"},{"id":87,"t":2,"n":28,"body":"结构化编程有利于程序模块化和重复利用。（ ）","key":"√"},{"id":88,"t":2,"n":29,"body":"程序下载后无需监控和调试即可保证控制逻辑正确。（ ）","key":"×"},{"id":89,"t":2,"n":30,"body":"PLC安装时应考虑通风散热和电磁干扰问题。（ ）","key":"√"},{"id":90,"t":3,"n":1,"body":"简述PLC循环扫描的三个基本阶段，并说明各阶段的作用。","key":"输入采样：读取外部输入并存入输入映像区；程序执行：按程序顺序进行逻辑运算并更新输出映像区；输出刷新：将输出映像区状态送到实际输出端。"},{"id":91,"t":3,"n":2,"body":"简述PLC基本硬件组成及CPU、输入模块、输出模块的作用。","key":"基本组成包括CPU、存储器、电源、输入/输出接口及通信接口等。CPU执行程序和运算；输入模块采集现场信号；输出模块驱动执行元件。"},{"id":92,"t":3,"n":3,"body":"比较继电器输出与晶体管输出的特点及适用场景。","key":"继电器输出有机械触点，交直流负载适用范围较广但响应较慢、有触点寿命；晶体管输出适用于直流，响应快、适合高速开关/脉冲控制。"},{"id":93,"t":3,"n":4,"body":"简述FC与FB的异同。","key":"两者均可封装逻辑并被调用；FB有背景DB，可保存静态实例数据；FC没有专属背景DB，适合通用计算和逻辑功能。"},{"id":94,"t":3,"n":5,"body":"简述TON、TOF、TP、TONR四种定时器的区别。","key":"TON输入接通后延时置位；TOF输入断开后延时复位；TP触发后输出固定宽度脉冲；TONR为保持型接通延时，可累计并保持已计时间，按要求复位。"},{"id":95,"t":3,"n":6,"body":"简述CTU、CTD、CTUD的功能及常见应用。","key":"CTU加计数，适合产品累计；CTD减计数，适合剩余数量/倒计数；CTUD同时支持加减计数，适合双向流量或库存变化统计。"},{"id":96,"t":3,"n":7,"body":"什么是自锁？什么是互锁？分别有什么作用？","key":"自锁利用接触器辅助常开触点保持线圈得电，使松开启动按钮后设备继续运行；互锁利用对方回路条件限制，防止相互矛盾的输出同时动作。"},{"id":97,"t":3,"n":8,"body":"简述SFC的组成元素及单序列、选择序列、并列序列的区别。","key":"SFC由步、动作、转换和有向连线组成。单序列按固定顺序执行；选择序列按条件选择一条路径；并列序列可同时激活多个分支，之后同步汇合。"},{"id":98,"t":3,"n":9,"body":"什么是顺序控制设计法？基本步骤有哪些？","key":"把控制过程分解为多个步骤，明确每步动作和转换条件；分析工艺、划分步、确定动作、确定转换条件、绘制SFC并转换为程序。"},{"id":99,"t":3,"n":10,"body":"简述PLC项目从创建到调试运行的一般流程。","key":"新建项目、添加设备、硬件组态、参数配置、变量和程序编写、编译检查、下载、在线监控、调试与诊断。"},{"id":100,"t":3,"n":11,"body":"列举五种常见低压电器并说明作用。","key":"例如接触器（接通/分断主电路）、按钮（手动控制输入）、热继电器（过载保护）、熔断器（短路保护）、行程开关（位置检测）。"},{"id":101,"t":3,"n":12,"body":"为什么电动机正反转控制需要设置电气互锁或程序互锁？","key":"正反转接触器同时吸合可能造成相间短路或设备损坏；互锁确保一个方向运行时禁止另一个方向同时动作。"},{"id":102,"t":3,"n":13,"body":"说明输入映像区I、输出映像区Q和内部存储区M的区别。","key":"I存储采样到的输入状态；Q存储程序计算出的输出状态；M用于保存程序内部中间状态和标志位。"},{"id":103,"t":3,"n":14,"body":"说明HSC与普通软件计数器的主要区别。","key":"普通软件计数依赖扫描周期处理脉冲，受扫描速度限制；HSC由硬件高速计数电路捕捉高频脉冲，适合编码器和高速脉冲计数。"},{"id":104,"t":3,"n":15,"body":"简述PLC具有较高可靠性和抗干扰能力的原因。","key":"工业级硬件设计、隔离与滤波、看门狗和自诊断、抗干扰电路、规范接地与屏蔽、软件容错等共同提高可靠性。"},{"id":105,"t":4,"n":1,"body":"电动机启保停控制（基础）","detail":"分配启动按钮、停止按钮、热继电器和接触器输出地址。要求按下启动按钮后电动机运行，松开启动按钮后保持运行；按下停止按钮或热继电器动作时，电动机停止。画出梯形图，并说明自锁触点的作用。","key":"参考要点：考查常开/常闭触点、自锁、停止和过载保护。\n逻辑要点：停止与热继电器正常条件串联；启动按钮与接触器自身常开辅助触点并联；输出线圈驱动接触器。实际I/O极性应结合现场接线和模块定义。"},{"id":106,"t":4,"n":2,"body":"电动机正反转控制","detail":"一台三相电动机具有正转、反转和停止按钮。要求实现正转、反转自锁，并设置电气互锁/程序互锁，禁止正反转同时运行。自行分配I/O并画出梯形图。","key":"参考要点：考查两个方向的自锁、交叉常闭互锁和停止条件。\n逻辑要点：正转与反转各自设置自锁；正转回路串入反转互锁常闭条件，反转回路串入正转互锁常闭条件；两个控制点的同类启动信号可按逻辑并联，停止/急停条件应统一切断运行。"},{"id":107,"t":4,"n":3,"body":"双控制点正反转控制","detail":"一台电动机在两个控制点控制，每个控制点均有正转、反转、停止按钮，并设置正转、反转指示灯。要求任一控制点均可启动对应方向或停止电动机。自行分配I/O并设计程序。","key":"参考要点：对应第三次作业题型；重点检查两个控制点的按钮逻辑是否正确合并。\n逻辑要点：正转与反转各自设置自锁；正转回路串入反转互锁常闭条件，反转回路串入正转互锁常闭条件；两个控制点的同类启动信号可按逻辑并联，停止/急停条件应统一切断运行。"},{"id":108,"t":4,"n":4,"body":"砂石上料皮带时序控制","detail":"主皮带Q0.0、出料皮带Q0.1。按启动按钮后主皮带立即启动，出料皮带延迟7 s启动；按停止按钮后主皮带立即停止，出料皮带延迟12 s停止。自行分配其余I/O并画出梯形图。","key":"参考要点：对应第三次作业原题；考查TON、TOF及运行状态保持。\n逻辑要点：主皮带由启动/停止自锁控制；主皮带运行状态触发TON，PT=T#7S后驱动出料皮带；停止时用TOF实现出料皮带延时12秒停止。注意定时器触发条件和主皮带停止后的状态处理。"},{"id":109,"t":4,"n":5,"body":"四台电动机运行数量判断","detail":"检测4台电动机的运行反馈信号。运行数量≥3时绿灯常亮；运行数量=2时黄灯常亮；运行数量=1时红灯以1 Hz闪烁；运行数量=0时红灯常亮。设计I/O、数量统计和输出逻辑。","key":"参考要点：考查逻辑组合、数量累加/比较、时钟位或定时器闪烁。\n逻辑要点：将4个运行反馈信号转换为数量或采用逻辑组合；数量比较后分别驱动绿灯、黄灯、红灯；数量为1时红灯逻辑与1Hz时钟位/定时闪烁信号相与。"},{"id":110,"t":4,"n":6,"body":"三输入逻辑判断","detail":"输入I0.0、I0.1、I0.2。Q0.0在且只有一个输入为1时接通；Q0.1在至少一个输入为1时接通；Q0.2在三个输入全部为1时接通。写出逻辑表达式并画出梯形图。","key":"参考要点：考查与、或、非及逻辑表达式转梯形图。\n逻辑要点：Q0.0=(I0.0且非I0.1且非I0.2)或(非I0.0且I0.1且非I0.2)或(非I0.0且非I0.1且I0.2)；Q0.1=I0.0或I0.1或I0.2；Q0.2=I0.0且I0.1且I0.2。"},{"id":111,"t":4,"n":7,"body":"8只彩灯循环点亮","detail":"用S7-1200控制8只彩灯，每隔1 s依次点亮一只，循环运行。自行分配I/O，说明如何实现定时节拍和循环移位，并画出主要程序段。","key":"参考要点：对应第三次作业原题；考查定时器、MOVE、ROL/循环移位思路。\n逻辑要点：用定时器形成1秒节拍；每次节拍到来时对8位输出数据循环左移或右移一位；启动时装载初始单灯位图样，停止时按题目要求保持或复位。"},{"id":112,"t":4,"n":8,"body":"产品计数与机械手动作","detail":"传送带运行时，光电传感器每检测到一个产品计数一次；累计达到24个产品后，启动机械手输出，保持2 s后复位机械手并清零计数器，进入下一轮。设计程序。","key":"参考要点：考查CTU、比较、TON、复位和循环控制。\n逻辑要点：光电传感器上升沿触发CTU；CV与设定值24比较；达到后驱动机械手并启动TON，2秒到后复位机械手和计数器，重新进入下一批次。"},{"id":113,"t":5,"n":1,"body":"皮带系统增加急停与故障指示","detail":"在皮带时序控制程序基础上增加急停按钮和热继电器故障输入。急停或故障发生时，要求所有皮带立即停止，故障指示灯点亮；故障解除并人工复位后才允许重新启动。","key":"评分参考：检查急停/故障条件是否能切断全部运行逻辑，以及复位条件。\n答题应包含：新增/修改的I/O分配、原程序需要修改的逻辑、优先级/互锁/复位条件，以及改造后完整运行过程。"},{"id":114,"t":5,"n":2,"body":"彩灯系统增加启停和速度切换","detail":"在8只彩灯循环程序基础上增加启动、停止按钮，并增加快/慢两档速度：快档每0.5 s移动一次，慢档每1 s移动一次。停止后保持或回到初始状态（按题目指定）。","key":"评分参考：检查运行状态保持、定时参数切换、停止条件。\n答题应包含：新增/修改的I/O分配、原程序需要修改的逻辑、优先级/互锁/复位条件，以及改造后完整运行过程。"},{"id":115,"t":5,"n":3,"body":"正反转系统增加安全切换","detail":"在正反转控制基础上增加方向切换限制：电动机正转时按下反转按钮，必须先停止，待延时3 s后才允许反转；反向切换同理。","key":"评分参考：检查互锁、停止中间状态、TON延时和状态转换。\n答题应包含：新增/修改的I/O分配、原程序需要修改的逻辑、优先级/互锁/复位条件，以及改造后完整运行过程。"},{"id":116,"t":5,"n":4,"body":"产品计数系统增加批次切换","detail":"原程序累计24件后启动机械手。改造为批次数量可由变量设定；达到设定值后执行机械手动作，完成后计数清零；增加复位按钮和满批指示灯。","key":"评分参考：检查变量化设定值、比较、计数器复位和状态指示。\n答题应包含：新增/修改的I/O分配、原程序需要修改的逻辑、优先级/互锁/复位条件，以及改造后完整运行过程。"},{"id":117,"t":5,"n":5,"body":"双控制点增加急停与指示","detail":"双控制点正反转系统增加一个公共急停按钮和故障指示灯。任一控制点均可停止，急停优先级最高；急停解除后不能自动重新启动。","key":"评分参考：检查公共停止逻辑、急停优先级和防止自动重启。\n答题应包含：新增/修改的I/O分配、原程序需要修改的逻辑、优先级/互锁/复位条件，以及改造后完整运行过程。"}], meta={"types":["填空题","选择题","判断题","简答题","程序设计题","项目改造题"],"rules":{"4":"要求：自行分配I/O地址；写清输入、输出及内部变量；画出梯形图或写出主要网络逻辑；必要时说明定时器/计数器参数。","5":"要求：在原有程序基础上说明需要增加/修改的I/O、程序逻辑及安全条件。"},"notes":["说明：本练习册为复习训练资料，题目根据老师课件及已提供作业归纳、改编，不代表正式考试原题。建议先独立完成，再对照单独的参考答案册。","本答案册与《PLC期末练习题库_学生版》配套。程序设计题为参考设计要点，梯形图可有多种等价实现。"],"tips":["不要把TON与TOF的触发时机混淆：TON是接通延时，TOF是关断延时。","不要把热继电器说成短路保护元件；热继电器主要用于过载保护，熔断器常用于短路保护。","不要把FC与FB混淆：FB有背景DB保存实例数据，FC没有专属背景DB。","正反转控制必须考虑电气互锁/程序互锁，不能只做两个独立自锁回路。","STOP、STARTUP、RUN是CPU工作模式；启动阶段和循环执行阶段的程序块职责不同。","编程题的I/O地址可以自行分配，但同一题内必须保持一致，并说明输入信号的有效电平。"],"exam":"理论50分：填空、选择、判断、简答混合；程序设计40分：三道题；项目改造10分：一道综合改造题。建议从题库中自行抽题组合，限时完成。"}, {types}=meta;
+const groups=types.map((_,t)=>bank.filter(q=>q.t===t).map(q=>q.id)), all=bank.map(q=>q.id), letters='ABCD';
+const $=s=>document.querySelector(s), main=$('#main'), modal=$('#modal');
+const icons={
+ home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z',
+ shuffle:'M3 6h2c6 0 8 12 14 12h2m-4-4 4 4-4 4M3 18h2c2 0 3-1 5-3.4M14 9c2-2.4 3-3 5-3h2m-4-4 4 4-4 4',
+ book:'M5 19V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0 0 4h12m-1-4v4M9 3v6l2-1.5L13 9V3',
+ stats:'M4 20V10h3v10zM11 20V4h3v16zM18 20v-7h3v7z',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.83c-1 .5-1 1-1 2M12 17h.01',
+ pen:'m14 5 5 5M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM13 21h8',
+ choice:'M10 6h11M10 12h11M10 18h11M2 5l2 2 3-4M2 11l2 2 3-4M2 17l2 2 3-4',
+ check:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M8 12l3 3 5-6',
+ file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6',
+ code:'m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',
+ tool:'M21 7a6 6 0 0 1-7.8 7L6 21a2.3 2.3 0 0 1-3-3l7-7a6 6 0 0 1 7-8l-4 4 4 4z',
+ layers:'m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ arr:'M4 12h16m-7-7 7 7-7 7',right:'m9 6 6 6-6 6',left:'m15 6-6 6 6 6',down:'m6 9 6 6 6-6',
+ bad:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M9 9l6 6m0-6-6 6',
+ x:'m6 6 12 12M6 18 18 6',target:'M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 6-6m-1 1V4l3-3v3h3l-3 3z',
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+ save:'M12 2c2 2 6 3 9 4 0 9-2 12-9 16-7-4-9-7-9-16 3-1 7-2 9-4M8 12l3 3 5-6',
+ redo:'M3 4v6h6M3 10a9 9 0 1 1 2 8',eye:'M2 12Q12-3 22 12 12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ tick:'M4 12l5 5L20 6',dash:'M5 12h14'
+};
+const icon=(k,n=19)=>`<svg class="ico" aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]}"/></svg>`;
+const typeIcons=['pen','choice','check','file','code','tool'];
+const tile=t=>`<span class="tile t${t}">${icon(typeIcons[t],25)}</span>`;
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const btn=(a,label,cls='',attrs='')=>`<button type="button" class="${cls}" data-do="${a}" ${attrs}>${label}</button>`;
+const pct=(x,y)=>y?Math.round(x/y*100)+'%':'—';
+const line=(x,y)=>`<div class="track"><i style="width:${100*x/y}%"></i></div>`;
+const storageKey='plc.final.study.v1';
+const init=()=>({view:'home',r:{},sessions:{},active:'',wrongFilter:-1});
+let st=init(),timer,local=true;
+function failed(){local=false;$('#warn').hidden=false}
+try{
+ const raw=localStorage.getItem(storageKey);
+ if(raw){const data=JSON.parse(raw);if(data?.sessions&&data.r&&(!data.active||data.sessions[data.active]))st=data}
+}catch{failed()}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(st))}catch{failed()}}
+function notify(msg){clearTimeout(timer);$('#toast').textContent=msg;$('#toast').classList.add('on');timer=setTimeout(()=>$('#toast').classList.remove('on'),1800)}
+function summary(ids=all){
+ let done=0,ok=0,no=0,obj=0,pass=0;
+ for(let id of ids){
+  let r=st.r[id];if(!r)continue;
+  done++;if(r.mark===1)ok++;if(r.mark===-1)no++;
+  if(bank[id].t<3){obj++;if(r.mark===1)pass++}
+ }
+ return {done,ok,no,obj,pass,rate:pct(pass,obj),rest:ids.length-done,wait:done-ok-no};
+}
+const wrong=()=>all.filter(id=>st.r[id]?.mark===-1);
+const current=()=>st.sessions[st.active];
+function chrome(){
+ const mode=st.view==='quiz'?current().mode:st.view;
+ $('#top').innerHTML=btn('home','<span class="logo"><svg width="28" height="28" viewBox="0 0 32 32" stroke="white" fill="none" stroke-width="2.35" stroke-linecap="round"><path d="M4 6v20M28 6v20M4 11h7m0-4v8m5-8v8m0-4h12M4 22h13m3-4q-5 4 0 8m3-8q5 4 0 8m2-4h3"/></svg></span>PLC 练习系统','brand')+
+ '<nav>'+[['home','home','首页'],['types','grid','题型练习'],['random','shuffle','随机练习'],['mistakes','book','错题本'],['stats','stats','答题统计']].map(([a,k,n])=>btn(a,icon(k,18)+n+(a==='mistakes'&&wrong().length?`<small>${wrong().length}</small>`:''),mode===a?'active':'')).join('')+'</nav>'+btn('help',icon('help',18)+'使用说明','help');
+ $('#foot').innerHTML=`<span>${icon('save',17)}${local?'答题记录自动保存在当前浏览器':'本地存储不可用'}</span>`+btn('clear',icon('trash',16)+'清空记录','link');
+}
+function home(){
+ const s=summary(),resume=!!current();
+ main.innerHTML=`<section class="hero"><div class="drawing">${$('#art').innerHTML}</div><div class="intro">
+ <h1><strong>PLC</strong> 期末考试练习系统</h1>
+ <div class="sub">${icon('layers')}共 118 道题 <b></b>${icon('grid',17)}6 种题型</div>
+ <div class="actions">${btn('start',(resume?'继续练习':'开始练习')+icon('arr',20),'primary large')}${btn('random',icon('shuffle',19)+'随机练习','secondary large')}</div></div></section>
+ <div class="dashboard"><section><div class="heading"><h2>按题型练习</h2></div><div class="cards">
+ ${groups.map((ids,t)=>{
+ const d=summary(ids).done;
+ return btn('type:'+t,`${tile(t)}<span class="cardmain"><span class="cardtitle">${types[t]}${icon('right')}</span><span class="cardprogress">${line(d,ids.length)}<span>${d} / ${ids.length} 题</span></span></span>`,'card box t'+t)
+ }).join('')}</div></section>
+ <section class="overview"><div class="heading"><h2>答题概览</h2>${btn('stats','详细统计'+icon('right',16),'link blue')}</div>
+ <div class="box summary"><div class="visual"><div class="ring" style="--angle:${s.done/118*360}deg"><div><strong>${pct(s.done,118)}</strong>答题进度</div></div>
+ <div class="key"><p><i></i>已答 <b>${s.done}</b> 题</p><p><i></i>未答 <b>${s.rest}</b> 题</p></div></div>
+ <div class="measures">${[['check','答对',s.ok+' 题','green'],['bad','答错',s.no+' 题','red'],['target','客观题正确率',s.rate,'blue']].map(([k,n,v,c])=>`<div class="metric"><span class="${c}">${icon(k,19)}</span>${n}<b>${v}</b></div>`).join('')}</div></div></section></div>`;
+}
+function render(scroll=true){
+ save();chrome();
+ if(st.view==='quiz')quiz();
+ else if(st.view==='stats')stats();
+ else if(st.view==='mistakes')mistakes();
+ else if(st.view==='finish')finish();
+ else home();
+ if(scroll)window.scrollTo(0,0)
+}
+function goto(view){st.view=view;render()}
+function popup(title,html){
+ modal.innerHTML=`<div class="heading"><h2 id="mt">${title}</h2>${btn('close',icon('x',22),'close','aria-label="关闭"')}</div>${html}`;
+ if(!modal.open)modal.showModal();modal.scrollTop=0;
+}
+function help(){
+ popup('使用说明',`<div class="guide"><h3>练习与保存</h3><p>“开始练习”按题库顺序出题，也可以选择题型或随机抽题。切换题目时会保留草稿。请用同一浏览器打开原位置的文件，换设备、移动文件、使用隐私模式或清除浏览器数据可能无法恢复记录。</p>
+ <h3>客观题计分</h3><p>本页练习每题 1 分。填空题各空等分，忽略空格、大小写、全半角差异，支持常见同义写法。全部答对才计入答对题数，部分正确也收录到错题本。正确率按全部答对的客观题数除以已提交的客观题数计算。</p>
+ <h3>主观题与错题本</h3><p>输入文字后自动保存为已答。查看参考答案后可自评，选“已掌握”计入答对，选“需复习”计入答错。只查看答案不计为已答。统计以每题最近一次作答结果为准，重练答对后自动移出错题本。</p>
+ <details><summary>资料说明与自测建议</summary><p>${meta.notes.join('</p><p>')}</p><p>${meta.exam}</p></details>
+ <details><summary>参考答案册中的易错点</summary><ul>${meta.tips.map(t=>'<li>'+t+'</li>').join('')}</ul></details></div>`)
+}
+function chooseType(){
+ popup('按题型练习',groups.map((ids,t)=>btn('type:'+t,tile(t)+types[t]+`<span class="end">${summary(ids).done} / ${ids.length} 题</span>`+icon('right',17),'rowbtn')).join('')+btn('all','按顺序练习全部 118 题'+icon('arr'),'secondary wide'))
+}
+function randomDialog(){
+ popup('随机练习',`<label for="kind">抽题范围</label><select id="kind"><option value="-1">全部题型混合（118 题）</option>${groups.map((ids,t)=>`<option value="${t}">${types[t]}（${ids.length} 题）</option>`).join('')}</select>
+ <label for="count">抽题数量</label><input id="count" type="number" min="1" max="118" value="10" inputmode="numeric"><p class="muted" id="limit">可抽取 1 至 118 题，同一轮不重复。</p>
+ ${btn('draw',icon('shuffle')+'开始随机练习','wide primary')}`)
+ $('#kind').onchange=()=>{const max=(groups[$('#kind').value]||all).length,c=$('#count');c.max=max;c.value=Math.min(Number(c.value)||10,max);$('#limit').textContent='可抽取 1 至 '+max+' 题，同一轮不重复。'}
+}
+function draw(){
+ const c=$('#count'),t=+$('#kind').value;if(!c.value||!c.checkValidity()){c.required=true;c.reportValidity();return}
+ const ids=[...(groups[t]||all)];
+ for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ const pick=ids.slice(0,+c.value);
+ if(ids.length>1&&String(st.sessions.random?.ids)===String(pick)){if(pick.length===1)pick[0]=ids[1];else pick.push(pick.shift())}
+ modal.close();begin('random',pick,'random',t,true)
+}
+
+// Only the original key is shown to the reader. Aliases are used for matching.
+const aliases={
+ 1:[['执行程序','用户程序执行','执行用户程序','程序扫描','程序运算','程序处理','程序执行阶段','程序的执行']],
+ 2:[['启动','启动模式','启动阶段','启动（STARTUP）','STARTUP（启动）','start-up']],
+ 5:[['一','1字节','一个','1个','一个字节'],['二','两','2字节','两个','2个','两个字节'],['四','4字节','四个','4个','四个字节']],
+ 6:[['布尔量','逻辑量','布尔值','布尔型','布尔状态','逻辑状态','布尔型逻辑','bool','boolean','真值','开关量','开关','二值逻辑','逻辑值','逻辑/布尔','布尔（逻辑）','逻辑（布尔）']],
+ 7:[['三十二','32位','32bit','32bits','三十二位']],
+ 8:[['通电','接通延时','通电延时','延时接通','接通延时定时器','通电延时定时器']],
+ 9:[['断开','断电','关断延时','断开延时','断电延时','延时断开','延时关断','断开延时定时器','关断延时定时器','断电延时定时器']],
+ 10:[['脉冲信号','单脉冲','脉冲输出','输出脉冲','定宽脉冲','固定宽度脉冲','脉冲波形','pulse']],
+ 11:[['保持型','保持性','保持式','有保持','累计','累积','累加','累计保持','保持型接通延时定时器']],
+ 12:[['预置','预定','设定','预设时间','预置时间','设定时间','预定时间','preset','presettime'],['已过','经过','已流逝','流逝','已用','已计','已计时','已经过时间','已过时间','经过时间','已计时间','当前计时','实际经过','已累计','已消逝','已运行','elapsed','elapsedtime']],
+ 13:[['一','true','真','高电平','逻辑1','置1','为1','置位','on']],
+ 14:[['加计数','向上','递增','增','正向','up','增计数','向上计数'],['减计数','向下','递减','减法','反向','down','向下计数']],
+ 15:[['上升沿','正跳变','正','rising','risingedge']],
+ 16:[['下降沿','负跳变','负','falling','fallingedge']],
+ 17:[['and','逻辑与','与逻辑','与运算','逻辑与运算','∧','&','与（and）'],['or','逻辑或','或逻辑','或运算','逻辑或运算','∨','|','或（or）']],
+ 18:[['组织块','组织程序块']],19:[['背景数据块','背景db','实例','实例数据块','实例db']],
+ 20:[['通用逻辑','功能逻辑','通用功能','功能性','通用性','功能/通用','通用（功能）']],
+ 21:[['数据块']],22:[['有向线','有向连接线','有向连线段','带箭头的连线','方向连线','带方向的连线','有向线段','带箭头连线']],
+ 23:[['并列序列','并行','并行序列','并发','并发序列']],
+ 24:[['可控硅','双向晶闸管','双向可控硅','晶闸管输出','可控硅输出','晶闸管型','晶闸管（可控硅）','可控硅（晶闸管）','triac']],
+ 25:[['晶体管输出','晶体管型','晶体管型输出','transistor']],
+ 26:[['过负荷','过载保护','过负荷保护','热过载','热过载保护']],27:[['短路保护']],
+ 28:[['互锁控制','电气互锁','程序互锁','联锁','电气联锁','互锁保护','电气互锁/程序互锁','电气互锁和程序互锁','互锁（联锁）']],
+ 29:[['自保持','自锁控制','自锁功能','自锁回路','自锁电路','自锁（自保持）']],
+ 30:[['硬件组态','设备组态','硬件配置','配置','设备配置','设备硬件组态']]
+};
+const norm=v=>v.normalize('NFKC').trim().toLowerCase().replace(/[\s\u200b]/gu,'').replace(/[。.,，、；;]+$/u,'');
+function grade(q,v){
+ if(q.t!==0)return [q.key===v];
+ return q.key.split('；').map((k,i)=>[k,...k.split('/'),...(aliases[q.n]?.[i]||[])].some(x=>norm(x)===norm(v[i])))
+}
+function begin(key,ids,mode='types',t=-1,fresh=false,i=0){
+ if(!st.sessions[key]||fresh)st.sessions[key]={ids,mode,t,i,fresh,drafts:{}};
+ st.active=key;goto('quiz')
+}
+function sessionName(s){
+ return s.mode==='random'?'随机练习':s.mode==='mistakes'?'错题重练':s.t===-1?'顺序练习':types[s.t]+'练习'
+}
+function stored(id,s=current()){
+ if(s.drafts[id])return s.drafts[id];
+ if(!s.fresh)return st.r[id];
+}
+function entry(id){
+ const s=current(),q=bank[id];
+ return s.drafts[id]??=structuredClone(stored(id)||{v:q.t===0?q.key.split('；').map(()=>''):'',done:false,see:false,mark:0})
+}
+function record(id,d){
+ st.r[id]=structuredClone(d);
+ for(let s of Object.values(st.sessions))if(s!==current()&&!s.fresh)delete s.drafts[id];
+ save()
+}
+function status(id,s=current()){
+ const d=stored(id,s);
+ return d?.done?(d.mark===1?'correct':d.mark===-1?'incorrect':'answered'):'';
+}
+function navpanel(s){
+ const title=sessionName(s),answered=s.ids.filter(id=>stored(id,s)?.done).length;
+ return `<div class="heading"><h3>答题卡</h3><span class="muted">已答 ${answered} / ${s.ids.length}</span></div>
+ ${line(answered,s.ids.length)}<div class="numbers">${s.ids.map((id,i)=>{
+ const q=bank[id],tag=status(id,s);
+ return btn('jump:'+i,i+1,tag+(s.i===i?' now':''),`title="${types[q.t]} 第 ${q.n} 题" aria-label="第 ${i+1} 题，${types[q.t]}原题 ${q.n}，${({correct:'答对',incorrect:'答错',answered:'已答'})[tag]||'未答'}" ${s.i===i?'aria-current="step"':''}`)
+ }).join('')}</div><div class="legend">${['未答','已答','答对','答错'].map((n,i)=>`<span><i class="${['','answered','correct','incorrect'][i]}"></i>${n}</span>`).join('')}</div>
+ ${btn('types',icon('grid',17)+'切换题型','secondary wide')}`
+}
+function questionText(q){
+ return `<h2 class="question">${q.n}. ${esc(q.body).replace(/_{8}/g,'<span class="blank">________</span>')}</h2>`+(q.t>=4?`<p class="detail">${esc(q.detail)}</p><p class="rule">${meta.rules[q.t]}</p>`:'')
+}
+const pretty=(q,v)=>q.t===2?(v==='√'?'√ 正确':'× 错误'):v;
+function fields(q,d){
+ if(!q.t){
+  const checks=d.done?grade(q,d.v):[];
+  return d.v.map((v,i)=>`<label class="fill ${d.done?(checks[i]?'good':'miss'):''}"><span>第 ${i+1} 空</span><input autocomplete="off" data-blank="${i}" placeholder="请输入答案" value="${esc(v)}">${d.done?icon(checks[i]?'check':'bad',21):''}</label>`).join('')
+ }
+ if(q.t<3){
+  const values=q.t===1?[...letters]:['√','×'];
+  return `<div class="choices ${q.t===2?'tf':''}">${values.map((v,i)=>{
+   const selected=d.v===v,right=q.key===v,cls=d.done?(right?'good':selected?'miss':''):selected?'selected':'';
+   return btn('pick:'+i,`<span class="letter">${v}</span><span>${q.t===1?esc(q.opts[i]):['正确','错误'][i]}</span>`+(d.done&&(right||selected)?icon(right?'check':'bad',21):selected?icon('check',21):''),'option '+cls,'aria-pressed="'+selected+'"')
+  }).join('')}</div>`
+ }
+ return `<textarea aria-label="我的作答" placeholder="在这里写下你的答案…" rows="${q.t===3?6:9}">${esc(d.v)}</textarea><div id="autosave" class="muted">${d.v.trim()?(local?'作答已保存':'已记录本次作答'):'输入后自动记录作答'}</div>`
+}
+function feedback(q,d){
+ if(q.t>=3){
+  if(!d.see)return '';
+  const lines=q.key.split('\n').map(s=>'<p>'+esc(s).replace(/^(参考要点|逻辑要点|评分参考|答题应包含)：/,'<b>$1：</b>')+'</p>').join('');
+  return `<section class="reference"><h3>${q.t===3?'参考答案':q.t===4?'参考设计要点':'评分要点'}</h3>${lines}${q.t>=4?'<small>原资料仅提供要点，未附完整程序或梯形图。</small>':''}<div class="self">对照自评${btn('mark:1',icon('check',17)+'已掌握','secondary '+(d.mark===1?'good':''))}${btn('mark:-1',icon('redo',17)+'需复习','secondary '+(d.mark===-1?'miss':''))}</div></section>`
+ }
+ if(!d.done)return '';
+ const checks=grade(q,d.v),cnt=checks.filter(Boolean).length,total=checks.length,right=cnt===total;
+ return `<div role="status" class="feedback ${right?'good':'miss'}"><div>${icon(right?'check':'bad',21)}<b>${right?'回答正确':cnt?'部分正确':'回答错误'}</b>${total>1?`<span>答对 ${cnt} / ${total} 空</span>`:''}<b class="end">得分 ${+(cnt/total).toFixed(2)} / 1</b></div>
+ <p>正确答案：<strong>${q.t===0?q.key:pretty(q,q.key)+(q.t===1?'．'+esc(q.opts[letters.indexOf(q.key)]):'')}</strong></p></div>`
+}
+function quiz(){
+ const s=current(),id=s.ids[s.i],q=bank[id],d=entry(id),last=s.i===s.ids.length-1,sub=q.t>=3;
+ main.innerHTML=`<div class="heading pagehead">${btn('home',icon('left',18)+'返回首页','link')}<span>/</span><h3>${sessionName(s)}</h3>${btn('nav',icon('grid',17)+'答题卡','secondary mobileNav')}</div>
+ <div class="practice"><aside class="box" id="side">${navpanel(s)}</aside>
+ <article class="box"><div class="qmeta"><span class="chip t${q.t}">${types[q.t]}</span><span>${sub?'自主对照':'每题 1 分'}</span><span class="end">第 <b>${s.i+1}</b> / ${s.ids.length} 题</span></div>
+ ${questionText(q)}<div id="fields">${fields(q,d)}</div>
+ <div class="submitrow">${sub?btn('reveal',icon('eye')+(d.see?'收起参考答案':'查看参考答案'),'primary'):d.done?btn('retry',icon('redo',18)+'重新作答','secondary'):btn('submit','提交答案','primary')}${!sub&&!d.done&&st.r[id]&&!s.fresh?'<span class="muted">再次提交后更新统计</span>':''}</div>
+ <div id="feedback">${feedback(q,d)}</div>
+ <div class="qfoot">${btn('prev',icon('left',17)+'上一题','secondary',s.i?'':'disabled')}${btn(last?'finish':'next',(last?'本轮小结':'下一题')+icon('right',17),d.done?'primary':'secondary')}</div></article></div>`;
+ const now=$('#side .now'),grid=$('#side .numbers');
+ if(now.offsetTop>grid.clientHeight)grid.scrollTop=now.offsetTop-grid.clientHeight/2;
+}
+function redraw(see=false){
+ render(false);
+ if(see&&$('#feedback').firstElementChild)$('#feedback').firstElementChild.scrollIntoView({block:'nearest'})
+}
+function edit(id,d){
+ d.done=false;d.mark=0;d.see=false;
+ save()
+}
+function submit(q,d){
+ if(q.t===0?!d.v.some(x=>x.trim()):!d.v){notify(q.t?'请先选择答案':'请先填写答案');$('#fields input')?.focus();return}
+ d.done=true;d.mark=grade(q,d.v).every(Boolean)?1:-1;
+ const removed=d.mark===1&&st.r[q.id]?.mark===-1;
+ record(q.id,d);redraw(true);if(removed)notify('已答对，已移出错题本')
+}
+main.addEventListener('input',e=>{
+ const el=e.target;if(st.view!=='quiz')return;
+ const s=current(),id=s.ids[s.i],d=entry(id);
+ if(el.matches('[data-blank]')){
+  d.v[el.dataset.blank]=el.value;
+  if(d.done){
+   edit(id,d);$('#feedback').innerHTML='';$('.submitrow').innerHTML=btn('submit','提交答案','primary');
+   document.querySelectorAll('.fill').forEach(x=>{x.className='fill';x.querySelector('svg')?.remove()});$('#side').innerHTML=navpanel(s)
+  }
+  save()
+ }else if(el.matches('textarea')){
+  const before=d.done,marked=d.mark;
+  d.v=el.value;d.done=!!d.v.trim();d.mark=0;
+  if(d.done&&st.r[id]?.mark!==-1)record(id,d);
+  else if(!d.done&&st.r[id]?.mark!==-1){delete st.r[id];save()}
+  else save();
+  $('#autosave').textContent=d.done?(local?'作答已保存':'已记录本次作答'):'输入后自动记录作答';
+  if(before!==d.done||marked){$('#side').innerHTML=navpanel(s);$('#feedback').innerHTML=feedback(bank[id],d)}
+ }
+});
+
+const head=(title,extra='')=>`<div class="heading pagehead">${btn('home',icon('left',18)+'返回首页','link')}<span>/</span><h2>${title}</h2><div class="end">${extra}</div></div>`;
+function mistakes(){
+ let ids=wrong(),filter=st.wrongFilter;
+ if(filter>=0&&!ids.some(id=>bank[id].t===filter))filter=st.wrongFilter=-1;
+ const shown=ids.filter(id=>filter===-1||bank[id].t===filter);
+ main.innerHTML=head('错题本',ids.length?btn('review',icon('redo',17)+'重练全部错题','primary'):'')+
+ (ids.length?`<div class="filters">${[-1,0,1,2,3,4,5].map(t=>{
+ const n=ids.filter(id=>t===-1||bank[id].t===t).length;return n?btn('filter:'+t,(types[t]||'全部')+' '+n,t===filter?'primary':'secondary'):''
+ }).join('')}</div><div class="box list">${shown.map(id=>{
+ const q=bank[id];return btn('wrong:'+id,`<span class="chip t${q.t}">${types[q.t]}</span><span>${q.n}. ${esc(q.body)}</span>${icon('right',18)}`,'rowbtn')
+ }).join('')}</div>`:`<div class="box empty">${icon('book',48)}<h2>暂无错题</h2><p class="muted">客观题答错或主观题标记为“需复习”后，会出现在这里。</p>${btn('start','去练习'+icon('arr'),'primary')}</div>`)
+}
+function totals(s){
+ return `<div class="totals">${[['已答',s.done],['未答',s.rest],['答对',s.ok],['答错',s.no],['待自评',s.wait],['客观题正确率',s.rate]].map(([name,n],i)=>`<div>${name}<b class="${['','','green','red','','blue'][i]}">${n}</b></div>`).join('')}</div>`
+}
+function stats(){
+ main.innerHTML=head('答题统计')+`<section class="box sheet">${totals(summary())}
+ <h3>各题型答题情况</h3><div class="tablewrap"><table><thead><tr><th>题型</th><th>已答 / 总题数</th><th>未答</th><th>答对</th><th>答错</th><th>待自评</th><th>进度</th></tr></thead>
+ <tbody>${groups.map((ids,t)=>{const s=summary(ids);return `<tr><td>${btn('type:'+t,types[t]+icon('right',15),'link blue')}</td><td>${s.done} / ${ids.length}</td><td>${s.rest}</td><td>${s.ok}</td><td>${s.no}</td><td>${s.wait}</td><td>${line(s.done,ids.length)}${pct(s.done,ids.length)}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="muted">按每道题最新提交的结果统计。主观题按自评计入答对或答错，未自评的作答单独列出。客观题正确率仅统计已提交的填空、选择和判断题，填空题需全部答对。</p>
+ <div class="actions">${btn('start',current()?'继续练习':'开始练习','primary')}${btn('mistakes',icon('book')+'查看错题本','secondary')}</div></section>`
+}
+function finish(){
+ const s=current(),done=s.ids.filter(id=>stored(id,s)?.done),no=done.filter(id=>status(id,s)==='incorrect'),ok=done.filter(id=>status(id,s)==='correct'),
+ obj=done.filter(id=>bank[id].t<3),pass=ok.filter(id=>bank[id].t<3),rest=s.ids.length-done.length;
+ main.innerHTML=head('本轮小结')+`<section class="sheet box"><h2>${sessionName(s)} · 共 ${s.ids.length} 题</h2>${totals({done:done.length,rest,ok:ok.length,no:no.length,wait:done.length-ok.length-no.length,rate:pct(pass.length,obj.length)})}<div class="actions">
+ ${rest?btn('unanswered','继续未答题','primary'):''}${no.length?btn('repeat','重练本轮错题','primary'):''}${btn('back','返回答题卡','secondary')}${btn(s.mode==='random'?'random':'home',s.mode==='random'?'重新抽题':'回到首页','secondary')}</div></section>`
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button[data-do]');if(!el)return;
+ const [a,v]=el.dataset.do.split(':'),i=+v;
+ if(a==='draw')return draw();
+ if(modal.open)modal.close();
+ if(a==='close')return;
+ if(['home','stats','mistakes','finish'].includes(a))return goto(a);
+ if(a==='help')return help();
+ if(a==='types')return chooseType();
+ if(a==='random')return randomDialog();
+ if(a==='clear')return popup('清空答题记录？',`<p>将删除本浏览器中保存的答题进度、草稿、统计和错题，清空后无法恢复。</p><div class="actions">${btn('close','取消','secondary')}${btn('reset','清空并重新开始','danger')}</div>`);
+ if(a==='reset'){st=init();render();notify('答题记录已清空');return}
+ if(a==='start'&&current())return goto('quiz');
+ if(a==='all'||a==='start')return begin('all',all);
+ if(a==='type')return begin('t'+i,groups[i],'types',i);
+ if(a==='filter'){st.wrongFilter=i;return render(false)}
+ if(a==='review'||a==='wrong'){
+  const ids=wrong().filter(id=>a==='review'||st.wrongFilter===-1||bank[id].t===st.wrongFilter);
+  return begin('review',ids,'mistakes',-1,true,a==='review'?0:ids.indexOf(i))
+ }
+ const s=current();if(!s)return;
+ if(a==='repeat')return begin('review',s.ids.filter(id=>status(id,s)==='incorrect'),'mistakes',-1,true);
+ if(a==='back')return goto('quiz');
+ if(a==='nav')return popup('题目导航',navpanel(s));
+ if(['prev','next','jump','unanswered'].includes(a)){
+  s.i=a==='jump'?i:a==='unanswered'?s.ids.findIndex(id=>!stored(id,s)?.done):s.i+(a==='prev'?-1:1);
+  return goto('quiz')
+ }
+ const id=s.ids[s.i],q=bank[id],d=entry(id);
+ if(a==='pick'){d.v=q.t===1?letters[i]:['√','×'][i];edit(id,d);redraw()}
+ if(a==='submit')submit(q,d);
+ if(a==='retry'){s.drafts[id]={done:false,mark:0,v:q.t?'':q.key.split('；').map(()=>'')};redraw();$('#fields input')?.focus()}
+ if(a==='reveal'){d.see=!d.see;redraw(d.see)}
+ if(a==='mark'){
+  if(!d.v.trim()){notify('请先写下你的答案，再进行自评');$('textarea').focus();return}
+  d.mark=i;d.done=true;record(id,d);redraw(true);notify(i===1?'已标记为掌握':'已加入错题本')
+ }
+});
+modal.addEventListener('click',e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||e.isComposing)return;
+ if(e.target.id==='count')draw();
+ if(e.target.matches('[data-blank]')){const next=$('[data-blank="'+(+e.target.dataset.blank+1)+'"]');if(next)next.focus();else $('[data-do="submit"]')?.click()}
+});
+render();
+
+</script>
+</body></html>
